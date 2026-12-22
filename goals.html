@@ -3,557 +3,148 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Goals | EPwellness</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goals | EPwellness</title>
 <style>
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-body {
-    font-family: Arial, sans-serif;
-    background: #f7f8f4;
-    color: #24372d;
-    line-height: 1.6;
-}
-
-nav {
-    background: #ffffff;
-    padding: 18px 8%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid #e7ebe5;
-    position: sticky;
-    top: 0;
-    z-index: 10;
-}
-
-.logo {
-    font-size: 23px;
-    font-weight: bold;
-    color: #174c38;
-    text-decoration: none;
-}
-
-.nav-links {
-    display: flex;
-    gap: 22px;
-    flex-wrap: wrap;
-}
-
-.nav-links a {
-    color: #526458;
-    text-decoration: none;
-    font-size: 14px;
-}
-
-.nav-links a:hover,
-.nav-links a.active {
-    color: #174c38;
-    font-weight: bold;
-}
-
-main {
-    max-width: 1050px;
-    margin: 55px auto;
-    padding: 0 25px;
-}
-
-.intro {
-    margin-bottom: 35px;
-}
-
-.eyebrow {
-    color: #63836d;
-    font-size: 13px;
-    font-weight: bold;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-}
-
-h1 {
-    font-size: 40px;
-    color: #174c38;
-    margin: 10px 0;
-}
-
-.intro p {
-    color: #647368;
-    max-width: 650px;
-}
-
-.progress-box {
-    background: #e7f0e8;
-    padding: 22px;
-    border-radius: 17px;
-    margin-bottom: 35px;
-}
-
-.progress-top {
-    display: flex;
-    justify-content: space-between;
-    gap: 15px;
-    margin-bottom: 12px;
-    font-size: 14px;
-}
-
-.progress-bar {
-    height: 9px;
-    background: #d0dfd2;
-    border-radius: 20px;
-    overflow: hidden;
-}
-
-.progress-fill {
-    height: 100%;
-    width: 0%;
-    background: #397653;
-    border-radius: 20px;
-    transition: width 0.3s;
-}
-
-.section-heading {
-    margin-bottom: 18px;
-}
-
-.section-heading h2 {
-    color: #174c38;
-    font-size: 23px;
-}
-
-.section-heading p {
-    color: #718075;
-    font-size: 14px;
-}
-
-.goal-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
-}
-
-.goal-card {
-    background: white;
-    border: 1px solid #e6ebe5;
-    border-radius: 18px;
-    padding: 24px;
-    box-shadow: 0 4px 15px rgba(30, 60, 40, 0.035);
-}
-
-.goal-card.completed {
-    border: 1px solid #a9c9ae;
-    background: #fbfefb;
-}
-
-.goal-icon {
-    font-size: 27px;
-    margin-bottom: 8px;
-}
-
-.goal-card h3 {
-    color: #244b35;
-    font-size: 19px;
-    margin-bottom: 5px;
-}
-
-.goal-description {
-    color: #77847a;
-    font-size: 13px;
-    margin-bottom: 18px;
-}
-
-.goal-card label {
-    display: block;
-    font-size: 13px;
-    font-weight: bold;
-    color: #526458;
-    margin-bottom: 8px;
-}
-
-.goal-card select {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #dce5dc;
-    border-radius: 10px;
-    background: #fbfcfa;
-    color: #34483a;
-    font-size: 14px;
-    outline: none;
-    margin-bottom: 13px;
-}
-
-.goal-card select:focus {
-    border-color: #719b7a;
-}
-
-.action-note {
-    font-size: 12px;
-    color: #879187;
-    margin-bottom: 15px;
-}
-
-.complete-btn {
-    width: 100%;
-    border: none;
-    border-radius: 10px;
-    padding: 12px;
-    background: #174c38;
-    color: white;
-    font-size: 14px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-.complete-btn:hover {
-    background: #286344;
-}
-
-.complete-btn:disabled {
-    background: #dce9dd;
-    color: #32613f;
-    cursor: default;
-}
-
-.status {
-    font-size: 12px;
-    color: #397653;
-    font-weight: bold;
-    margin-top: 12px;
-    min-height: 18px;
-}
-
-.bottom-note {
-    background: #ffffff;
-    border: 1px solid #e6ebe5;
-    border-radius: 16px;
-    padding: 24px;
-    margin-top: 30px;
-    text-align: center;
-}
-
-.bottom-note h3 {
-    color: #174c38;
-    margin-bottom: 7px;
-}
-
-.bottom-note p {
-    color: #758177;
-    font-size: 14px;
-}
-
-.reset-btn {
-    margin-top: 18px;
-    border: 1px solid #d6dfd6;
-    background: transparent;
-    color: #647368;
-    padding: 9px 15px;
-    border-radius: 9px;
-    cursor: pointer;
-    font-size: 12px;
-}
-
-.reset-btn:hover {
-    background: #f1f5f0;
-}
-
-footer {
-    text-align: center;
-    padding: 30px;
-    color: #879187;
-    font-size: 12px;
-}
-
-@media (max-width: 700px) {
-    nav {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 12px;
-    }
-
-    .nav-links {
-        gap: 13px;
-    }
-
-    h1 {
-        font-size: 32px;
-    }
-
-    .goal-grid {
-        grid-template-columns: 1fr;
-    }
-}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f7f8f4;color:#24372d;line-height:1.6}
+nav{background:white;padding:18px 8%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e7ebe5;position:sticky;top:0;z-index:5}
+.logo{font-size:23px;font-weight:bold;color:#174c38;text-decoration:none}
+.nav-links{display:flex;gap:20px;flex-wrap:wrap}
+.nav-links a{color:#526458;text-decoration:none;font-size:14px}
+.nav-links a:hover,.nav-links a.active{color:#174c38;font-weight:bold}
+main{max-width:1050px;margin:50px auto;padding:0 22px}
+.eyebrow{color:#63836d;font-size:12px;font-weight:bold;letter-spacing:1.5px}
+h1{font-size:39px;color:#174c38;margin:8px 0}
+.intro{color:#647368;margin-bottom:30px}
+.progress{background:#e8f1e9;padding:22px;border-radius:16px;margin-bottom:35px}
+.progress-top{display:flex;justify-content:space-between;margin-bottom:10px;font-size:14px}
+.track{height:9px;background:#d2e1d3;border-radius:20px;overflow:hidden}
+.fill{height:100%;width:0;background:#397653;transition:.3s}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.card{background:white;border:1px solid #e6ebe5;border-radius:17px;padding:23px}
+.card h2{font-size:19px;color:#244b35;margin:8px 0}
+.card p{font-size:13px;color:#718075;margin-bottom:17px}
+.icon{font-size:27px}
+label{display:block;font-size:13px;font-weight:bold;margin-bottom:7px;color:#526458}
+select{width:100%;padding:12px;border:1px solid #dce5dc;border-radius:10px;background:#fbfcfa;color:#34483a;font-size:14px;margin-bottom:14px}
+button{cursor:pointer}
+.complete{width:100%;border:0;border-radius:10px;padding:12px;background:#174c38;color:white;font-weight:bold}
+.complete:disabled{background:#e1eee2;color:#397653;cursor:default}
+.status{color:#397653;font-size:12px;margin-top:10px;font-weight:bold}
+.note{background:white;border:1px solid #e6ebe5;padding:25px;border-radius:16px;text-align:center;margin-top:30px}
+.note h2{color:#174c38;font-size:19px;margin-bottom:6px}
+.note p{font-size:13px;color:#718075}
+footer{text-align:center;padding:30px;color:#879187;font-size:12px}
+@media(max-width:700px){nav{flex-direction:column;align-items:flex-start;gap:12px}.grid{grid-template-columns:1fr}h1{font-size:32px}}
 </style>
 </head>
-
 <body>
-
 <nav>
-    <a href="index.html" class="logo">EPwellness</a>
-    <div class="nav-links">
-        <a href="index.html">Home</a>
-        <a href="checkin.html">Check-In</a>
-        <a href="goals.html" class="active">Goals</a>
-        <a href="ai.html">Companion</a>
-        <a href="progress.html">Progress</a>
-    </div>
+<a href="index.html" class="logo">EPwellness</a>
+<div class="nav-links">
+<a href="index.html">Home</a>
+<a href="checkin.html">Check-In</a>
+<a href="goals.html" class="active">Goals</a>
+<a href="ai.html">Companion</a>
+<a href="progress.html">Progress</a>
+</div>
 </nav>
 
 <main>
+<div class="eyebrow">SMALL STEPS ADD UP</div>
+<h1>My Goals</h1>
+<p class="intro">Choose something you'd like to work on. Pick one action that feels realistic and mark it complete when you're done.</p>
 
-    <section class="intro">
-        <div class="eyebrow">A little progress adds up</div>
-        <h1>My Goals</h1>
-        <p>
-            Think about something you'd like to work on. Choose a goal,
-            pick one action that feels realistic, and mark it complete
-            when you've done it. You don't have to do everything at once.
-        </p>
-    </section>
+<div class="progress">
+<div class="progress-top">
+<strong>Your progress</strong>
+<span id="progressText">0 of 6 completed</span>
+</div>
+<div class="track"><div class="fill" id="fill"></div></div>
+</div>
 
-    <section class="progress-box">
-        <div class="progress-top">
-            <strong>Your goal progress</strong>
-            <span id="progressText">0 of 6 completed</span>
-        </div>
-        <div class="progress-bar">
-            <div class="progress-fill" id="progressFill"></div>
-        </div>
-    </section>
+<div class="grid" id="grid"></div>
 
-    <section>
-        <div class="section-heading">
-            <h2>What would you like to work on?</h2>
-            <p>Choose one action for each goal. You can always change it later.</p>
-        </div>
-
-        <div class="goal-grid" id="goalGrid"></div>
-    </section>
-
-    <section class="bottom-note">
-        <h3>Remember, progress isn't always perfect.</h3>
-        <p>
-            Some days you'll get more done than others. That's okay.
-            Your goals should help you, not make your day more stressful.
-        </p>
-        <button class="reset-btn" id="resetButton">
-            Reset all goals
-        </button>
-    </section>
-
+<div class="note">
+<h2>You don't have to do everything.</h2>
+<p>These goals are here to support you, not add more pressure to your day.</p>
+</div>
 </main>
 
-<footer>
-    EPwellness · Making time for yourself matters.
-</footer>
+<footer>EPwellness · Made by Camilla Du</footer>
 
 <script>
-const goals = [
-    {
-        id: "sleep",
-        icon: "🌙",
-        title: "Better Sleep",
-        description: "Build habits that help you feel more rested.",
-        actions: [
-            "Put my phone away a little before bed",
-            "Try going to bed at a consistent time",
-            "Create a relaxing bedtime routine",
-            "Give myself time to rest when I need it"
-        ]
-    },
-    {
-        id: "stress",
-        icon: "🌿",
-        title: "Manage Stress",
-        description: "Find small ways to make stressful days easier.",
-        actions: [
-            "Take a few minutes to breathe and reset",
-            "Write down what's been stressing me out",
-            "Talk to someone I trust",
-            "Take a short break when I feel overwhelmed"
-        ]
-    },
-    {
-        id: "school",
-        icon: "📚",
-        title: "Stay Organized",
-        description: "Make schoolwork and responsibilities easier to manage.",
-        actions: [
-            "Write down my assignments for the week",
-            "Start one assignment I've been putting off",
-            "Organize my backpack or workspace",
-            "Make a short to-do list for tomorrow"
-        ]
-    },
-    {
-        id: "downtime",
-        icon: "☁️",
-        title: "Make More Time for Myself",
-        description: "Remember that free time is important too.",
-        actions: [
-            "Spend 15 minutes doing something I enjoy",
-            "Take a break without worrying about being productive",
-            "Make time for a hobby",
-            "Set aside some time to relax"
-        ]
-    },
-    {
-        id: "active",
-        icon: "🏃",
-        title: "Stay Active",
-        description: "Find ways to move that feel enjoyable.",
-        actions: [
-            "Go for a walk",
-            "Stretch for a few minutes",
-            "Spend time doing an activity I enjoy",
-            "Take a movement break during the day"
-        ]
-    },
-    {
-        id: "selfcare",
-        icon: "💚",
-        title: "Take Care of Myself",
-        description: "Pay attention to what I need, physically and mentally.",
-        actions: [
-            "Drink some water throughout the day",
-            "Spend time outside",
-            "Check in with how I'm feeling",
-            "Do something kind for myself"
-        ]
-    }
+const goals=[
+{id:"sleep",icon:"🌙",title:"Better Sleep",desc:"Build habits that help you feel rested.",actions:["Put my phone away before bed","Try a consistent bedtime","Create a relaxing bedtime routine","Make more time to rest"]},
+{id:"stress",icon:"🌿",title:"Manage Stress",desc:"Find ways to make difficult days easier.",actions:["Take a few minutes to reset","Write down what's stressing me out","Talk to someone I trust","Take a short break"]},
+{id:"school",icon:"📚",title:"Stay Organized",desc:"Make schoolwork feel more manageable.",actions:["Write down my assignments","Start one assignment I've been avoiding","Organize my workspace","Make a to-do list for tomorrow"]},
+{id:"downtime",icon:"☁️",title:"More Time for Myself",desc:"Make room for things you enjoy.",actions:["Spend time doing a hobby","Take a break without worrying about work","Make time for something fun","Spend some quiet time alone"]},
+{id:"active",icon:"🏃",title:"Stay Active",desc:"Find enjoyable ways to move.",actions:["Go for a walk","Stretch for a few minutes","Try an activity I enjoy","Take a movement break"]},
+{id:"selfcare",icon:"💚",title:"Take Care of Myself",desc:"Pay attention to what you need.",actions:["Spend time outside","Drink water throughout the day","Check in with how I'm feeling","Do something kind for myself"]}
 ];
 
-const STORAGE_KEY = "epWellnessGoals";
-const grid = document.getElementById("goalGrid");
+const key="epWellnessGoals";
+let saved={};
+try{saved=JSON.parse(localStorage.getItem(key))||{}}catch(e){}
 
-function getSavedGoals() {
-    try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
-    } catch {
-        return {};
-    }
-}
-
-let savedGoals = getSavedGoals();
-
-function saveGoals() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(savedGoals));
-}
-
-function renderGoals() {
-    grid.innerHTML = "";
-
-    goals.forEach(goal => {
-        const saved = savedGoals[goal.id] || {};
-        const selectedAction = saved.action || "";
-        const completed = saved.completed === true;
-
-        const card = document.createElement("div");
-        card.className = "goal-card" + (completed ? " completed" : "");
-
-        const options = goal.actions.map(action => `
-            <option value="${action}" ${selectedAction === action ? "selected" : ""}>
-                ${action}
-            </option>
-        `).join("");
-
-        card.innerHTML = `
-            <div class="goal-icon">${goal.icon}</div>
-            <h3>${goal.title}</h3>
-            <p class="goal-description">${goal.description}</p>
-
-            <label for="select-${goal.id}">Choose one action:</label>
-
-            <select id="select-${goal.id}" data-goal="${goal.id}">
-                <option value="">Choose what you'd like to do...</option>
-                ${options}
-            </select>
-
-            <p class="action-note">
-                You only need to complete the one action you choose.
-            </p>
-
-            <button
-                class="complete-btn"
-                data-complete="${goal.id}"
-                ${!selectedAction || completed ? "disabled" : ""}
-            >
-                ${completed ? "✓ Goal completed" : "Mark goal as complete"}
-            </button>
-
-            <div class="status">
-                ${completed ? "You've completed this goal. Nice work!" : ""}
-            </div>
-        `;
-
-        grid.appendChild(card);
-    });
-
-    updateProgress();
-}
-
-function updateProgress() {
-    const completedCount = goals.filter(goal =>
-        savedGoals[goal.id]?.completed === true
-    ).length;
-
-    const percentage = (completedCount / goals.length) * 100;
-
-    document.getElementById("progressText").textContent =
-        `${completedCount} of ${goals.length} completed`;
-
-    document.getElementById("progressFill").style.width =
-        percentage + "%";
-}
-
-// Save the selected action.
-grid.addEventListener("change", function(event) {
-    if (!event.target.matches("select[data-goal]")) return;
-
-    const goalId = event.target.dataset.goal;
-    const action = event.target.value;
-
-    savedGoals[goalId] = {
-        action: action,
-        completed: false
-    };
-
-    saveGoals();
-    renderGoals();
+function save(){localStorage.setItem(key,JSON.stringify(saved))}
+function render(){
+const grid=document.getElementById("grid");
+grid.innerHTML="";
+goals.forEach(g=>{
+const item=saved[g.id]||{};
+const card=document.createElement("section");
+card.className="card";
+const icon=document.createElement("div");
+icon.className="icon";
+icon.textContent=g.icon;
+const title=document.createElement("h2");
+title.textContent=g.title;
+const desc=document.createElement("p");
+desc.textContent=g.desc;
+const label=document.createElement("label");
+label.textContent="Choose one action";
+label.htmlFor="action-"+g.id;
+const select=document.createElement("select");
+select.id="action-"+g.id;
+const empty=document.createElement("option");
+empty.value="";
+empty.textContent="Choose an action...";
+select.appendChild(empty);
+g.actions.forEach(a=>{
+const option=document.createElement("option");
+option.value=a;
+option.textContent=a;
+select.appendChild(option);
 });
-
-// Mark the selected action as complete.
-grid.addEventListener("click", function(event) {
-    const button = event.target.closest("[data-complete]");
-    if (!button) return;
-
-    const goalId = button.dataset.complete;
-
-    if (!savedGoals[goalId]?.action) return;
-
-    savedGoals[goalId].completed = true;
-
-    saveGoals();
-    renderGoals();
+select.value=item.action||"";
+const btn=document.createElement("button");
+btn.className="complete";
+btn.textContent=item.completed?"✓ Completed":"Mark as complete";
+btn.disabled=!item.action||item.completed;
+const status=document.createElement("div");
+status.className="status";
+status.textContent=item.completed?"Nice work! You completed this goal.":"";
+select.addEventListener("change",()=>{
+saved[g.id]={action:select.value,completed:false};
+save();
+render();
 });
-
-// Reset all goals.
-document.getElementById("resetButton").addEventListener("click", function() {
-    const confirmed = confirm("Are you sure you want to reset all your goals?");
-
-    if (!confirmed) return;
-
-    savedGoals = {};
-    saveGoals();
-    renderGoals();
+btn.addEventListener("click",()=>{
+if(!saved[g.id]?.action)return;
+saved[g.id].completed=true;
+save();
+render();
 });
-
-renderGoals();
+card.append(icon,title,desc,label,select,btn,status);
+grid.appendChild(card);
+});
+const count=goals.filter(g=>saved[g.id]?.completed).length;
+document.getElementById("progressText").textContent=count+" of 6 completed";
+document.getElementById("fill").style.width=(count/6*100)+"%";
+}
+render();
 </script>
-
 </body>
 </html>
