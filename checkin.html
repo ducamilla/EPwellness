@@ -1,0 +1,656 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EPwellness | Daily Check-In</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f7f8f4;
+  color: #263b30;
+  line-height: 1.6;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 8%;
+  background: white;
+  border-bottom: 1px solid #e6ebe5;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: bold;
+  color: #24563e;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: 23px;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #526257;
+  font-size: 14px;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: #24563e;
+  font-weight: bold;
+}
+
+main {
+  max-width: 850px;
+  margin: auto;
+  padding: 45px 22px 70px;
+}
+
+.intro {
+  margin-bottom: 30px;
+}
+
+.eyebrow {
+  color: #63836b;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: bold;
+}
+
+h1 {
+  font-size: clamp(34px, 5vw, 47px);
+  color: #24563e;
+  line-height: 1.2;
+  margin: 10px 0;
+}
+
+.intro p {
+  color: #718075;
+  max-width: 600px;
+}
+
+.progress-area {
+  margin: 25px 0;
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #718075;
+  margin-bottom: 8px;
+}
+
+.progress-track {
+  height: 7px;
+  background: #e4eae2;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: #6c9677;
+  transition: width 0.25s;
+}
+
+.question-card {
+  background: white;
+  border: 1px solid #e7ece6;
+  border-radius: 20px;
+  padding: 30px;
+  margin-bottom: 18px;
+}
+
+.question-number {
+  color: #7d9981;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-bottom: 7px;
+}
+
+.question-card h2 {
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+
+.question-card > p {
+  color: #829087;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.option {
+  border: 1px solid #dfe7df;
+  background: #fbfcfa;
+  color: #405347;
+  border-radius: 13px;
+  padding: 12px 17px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.option:hover {
+  border-color: #7fa387;
+  background: #f0f5ef;
+}
+
+.option.selected {
+  border-color: #477b57;
+  background: #e6f0e6;
+  color: #24563e;
+  font-weight: bold;
+}
+
+textarea {
+  width: 100%;
+  min-height: 110px;
+  resize: vertical;
+  border: 1px solid #dfe7df;
+  border-radius: 13px;
+  padding: 15px;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  color: #263b30;
+  background: #fbfcfa;
+  outline: none;
+}
+
+textarea:focus {
+  border-color: #7fa387;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: #477b57;
+  cursor: pointer;
+}
+
+.energy-display {
+  font-size: 25px;
+  font-weight: bold;
+  color: #326748;
+  margin-bottom: 10px;
+}
+
+.range-labels {
+  display: flex;
+  justify-content: space-between;
+  color: #87948a;
+  font-size: 12px;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 25px;
+  flex-wrap: wrap;
+}
+
+button {
+  font-family: Arial, sans-serif;
+}
+
+.primary-button,
+.secondary-button {
+  padding: 13px 22px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.primary-button {
+  background: #285b40;
+  color: white;
+}
+
+.primary-button:hover {
+  background: #193e2a;
+}
+
+.secondary-button {
+  background: #eaf0e9;
+  color: #315b3e;
+}
+
+.summary {
+  display: none;
+  background: white;
+  border: 1px solid #e5ebe4;
+  border-radius: 20px;
+  padding: 30px;
+  margin-top: 25px;
+}
+
+.summary h2 {
+  color: #24563e;
+  font-size: 27px;
+  margin-bottom: 10px;
+}
+
+.summary p {
+  color: #647269;
+  margin: 12px 0;
+}
+
+.summary-box {
+  background: #f0f5ef;
+  padding: 18px;
+  border-radius: 13px;
+  margin-top: 18px;
+}
+
+.summary-box h3 {
+  margin-bottom: 6px;
+  color: #315b3e;
+}
+
+.summary-box p {
+  margin: 0;
+}
+
+.hidden {
+  display: none;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  background: white;
+  border-top: 1px solid #e6ebe5;
+  color: #819087;
+  font-size: 13px;
+}
+
+@media (max-width: 650px) {
+  nav {
+    padding: 18px 5%;
+  }
+
+  .nav-links {
+    gap: 13px;
+  }
+
+  .question-card {
+    padding: 22px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a class="logo" href="index.html">EPwellness.</a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a class="active" href="checkin.html">Check-In</a>
+    <a href="goals.html">Goals</a>
+    <a href="ai.html">Companion</a>
+    <a href="progress.html">Progress</a>
+  </div>
+</nav>
+
+<main>
+
+  <section class="intro">
+    <div class="eyebrow">Your daily reflection</div>
+    <h1>Let's check in.</h1>
+    <p>
+      Before moving on with your day, take a little time to think
+      about how things have been going. There are no right or wrong
+      answers, and you don't have to share anything you don't want to.
+    </p>
+  </section>
+
+  <div class="progress-area">
+    <div class="progress-label">
+      <span>Your check-in</span>
+      <span id="progressText">0 of 8 answered</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+
+  <div id="questions">
+
+    <section class="question-card">
+      <div class="question-number">QUESTION 01</div>
+      <h2>How are you feeling today?</h2>
+      <p>Choose the one that comes closest to how you feel.</p>
+      <div class="options" data-question="mood">
+        <button class="option">😊 Great</button>
+        <button class="option">🙂 Good</button>
+        <button class="option">😐 Okay</button>
+        <button class="option">😕 Not great</button>
+        <button class="option">😔 Difficult</button>
+      </div>
+    </section>
+
+    <section class="question-card">
+      <div class="question-number">QUESTION 02</div>
+      <h2>How has your day been?</h2>
+      <p>Think about everything that has happened so far.</p>
+      <div class="options" data-question="day">
+        <button class="option">Really good</button>
+        <button class="option">Pretty good</button>
+        <button class="option">Just okay</button>
+        <button class="option">A little stressful</button>
+        <button class="option">Really difficult</button>
+      </div>
+    </section>
+
+    <section class="question-card">
+      <div class="question-number">QUESTION 03</div>
+      <h2>How much energy do you have?</h2>
+      <p>There is no ideal number. Just choose what feels accurate.</p>
+      <div class="energy-display"><span id="energyValue">5</span> / 10</div>
+      <input id="energy" type="range" min="1" max="10" value="5">
+      <div class="range-labels">
+        <span>Very little energy</span>
+        <span>A lot of energy</span>
+      </div>
+    </section>
+
+    <section class="question-card">
+      <div class="question-number">QUESTION 04</div>
+      <h2>What's been affecting how you feel?</h2>
+      <p>You can choose more than one.</p>
+      <div class="options" data-question="reasons" data-multiple="true">
+        <button class="option">School</button>
+        <button class="option">Family</button>
+        <button class="option">Friends</button>
+        <button class="option">Activities</button>
+        <button class="option">Sleep</button>
+        <button class="option">Stress</button>
+        <button class="option">Personal time</button>
+        <button class="option">Nothing specific</button>
+      </div>
+    </section>
+
+    <section class="question-card">
+      <div class="question-number">QUESTION 05</div>
+      <h2>What's been on your mind?</h2>
+      <p>
+        It could be something you're excited about, worried about,
+        or just something you keep thinking about.
+      </p>
+      <textarea id="thoughts" placeholder="Write whatever comes to mind..."></textarea>
+    </section>
+
+    <section class="question-card">
+      <div class="question-number">QUESTION 06</div>
+      <h2>What has been the hardest part of your day?</h2>
+      <p>
+        Sometimes putting something into words can help you understand it.
+      </p>
+      <textarea id="hardest" placeholder="Today, one thing that was difficult was..."></textarea>
+    </section>
+
+    <section class="question-card">
+      <div class="question-number">QUESTION 07</div>
+      <h2>What went well today?</h2>
+      <p>
+        It doesn't have to be something huge. Even a small positive moment counts.
+      </p>
+      <textarea id="positive" placeholder="One thing that went well was..."></textarea>
+    </section>
+
+    <section class="question-card">
+      <div class="question-number">QUESTION 08</div>
+      <h2>What could help you right now?</h2>
+      <p>Choose anything that sounds helpful.</p>
+      <div class="options" data-question="help" data-multiple="true">
+        <button class="option">Take a break</button>
+        <button class="option">Get organized</button>
+        <button class="option">Talk to someone</button>
+        <button class="option">Get some rest</button>
+        <button class="option">Spend time outside</button>
+        <button class="option">Do something I enjoy</button>
+        <button class="option">Take things one step at a time</button>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="actions" id="formActions">
+    <button class="primary-button" onclick="finishCheckin()">
+      Finish my check-in →
+    </button>
+    <button class="secondary-button" onclick="resetCheckin()">
+      Start over
+    </button>
+  </div>
+
+  <section class="summary" id="summary">
+    <div class="eyebrow">Your reflection</div>
+    <h2>Thanks for checking in.</h2>
+    <p>
+      Taking a few minutes to think about how you're doing is
+      something worth making time for.
+    </p>
+
+    <div id="summaryContent"></div>
+
+    <div class="summary-box">
+      <h3>A little focus for today 🌱</h3>
+      <p id="focusText"></p>
+    </div>
+
+    <div class="actions">
+      <button class="primary-button" onclick="resetCheckin()">
+        Start another check-in
+      </button>
+      <a class="secondary-button" href="progress.html"
+         style="text-decoration:none;display:inline-block;">
+        View my progress →
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  EPwellness · Take things one day at a time.
+</footer>
+
+<script>
+const answers = {};
+
+document.querySelectorAll(".options").forEach(group => {
+  group.querySelectorAll(".option").forEach(button => {
+    button.addEventListener("click", () => {
+      const question = group.dataset.question;
+
+      if (group.dataset.multiple === "true") {
+        button.classList.toggle("selected");
+
+        answers[question] = [...group.querySelectorAll(".selected")]
+          .map(item => item.textContent.trim());
+      } else {
+        group.querySelectorAll(".option").forEach(item => {
+          item.classList.remove("selected");
+        });
+
+        button.classList.add("selected");
+        answers[question] = button.textContent.trim();
+      }
+
+      updateProgress();
+    });
+  });
+});
+
+const energy = document.getElementById("energy");
+
+energy.addEventListener("input", () => {
+  document.getElementById("energyValue").textContent = energy.value;
+  answers.energy = energy.value;
+  updateProgress();
+});
+
+["thoughts", "hardest", "positive"].forEach(id => {
+  document.getElementById(id).addEventListener("input", event => {
+    answers[id] = event.target.value.trim();
+    updateProgress();
+  });
+});
+
+function updateProgress() {
+  const total = 8;
+
+  let count = 0;
+
+  ["mood", "day", "energy", "reasons", "thoughts",
+   "hardest", "positive", "help"].forEach(key => {
+    const value = answers[key];
+
+    if (Array.isArray(value) && value.length > 0) count++;
+    else if (value !== undefined && value !== "") count++;
+  });
+
+  document.getElementById("progressText").textContent =
+    count + " of " + total + " answered";
+
+  document.getElementById("progressFill").style.width =
+    (count / total * 100) + "%";
+}
+
+function finishCheckin() {
+  const mood = answers.mood || "Not selected";
+  const day = answers.day || "Not selected";
+  const reasons = answers.reasons || [];
+  const help = answers.help || [];
+
+  const checkin = {
+    date: new Date().toLocaleDateString(),
+    timestamp: Date.now(),
+    mood: mood,
+    day: day,
+    energy: Number(energy.value),
+    reasons: reasons,
+    thoughts: document.getElementById("thoughts").value.trim(),
+    hardest: document.getElementById("hardest").value.trim(),
+    positive: document.getElementById("positive").value.trim(),
+    help: help
+  };
+
+  let history = [];
+
+  try {
+    history = JSON.parse(localStorage.getItem("epWellnessCheckins")) || [];
+    if (!Array.isArray(history)) history = [];
+  } catch (error) {
+    history = [];
+  }
+
+  history.push(checkin);
+
+  localStorage.setItem("epWellnessCheckins", JSON.stringify(history));
+  localStorage.setItem("epWellnessCheckin", JSON.stringify(checkin));
+
+  let focus = "Take a little time for yourself today. You don't have to do everything at once.";
+
+  if (mood.includes("Great") || mood.includes("Good")) {
+    focus = "Keep doing the things that have been making your day positive. Make some time to enjoy the good moments.";
+  } else if (mood.includes("Difficult") || mood.includes("Not great")) {
+    focus = "Try not to put too much pressure on yourself. Choose one manageable thing to focus on and give yourself time to recharge.";
+  } else if (checkin.energy <= 3) {
+    focus = "Your energy is on the lower side today, so try to make room for rest and take your tasks one at a time.";
+  }
+
+  if (help.includes("Get organized")) {
+    focus = "Choose one thing you need to get done and make a simple plan for it. You don't need to organize your entire day at once.";
+  } else if (help.includes("Talk to someone")) {
+    focus = "Consider reaching out to someone you trust. You don't have to figure everything out by yourself.";
+  } else if (help.includes("Take a break")) {
+    focus = "Give yourself a real break, even if it's just a few minutes away from everything you have going on.";
+  }
+
+  const content = document.getElementById("summaryContent");
+
+  content.innerHTML = "";
+
+  function addSummary(label, value) {
+    if (!value || (Array.isArray(value) && value.length === 0)) return;
+
+    const p = document.createElement("p");
+    p.textContent = label + ": " +
+      (Array.isArray(value) ? value.join(", ") : value);
+    content.appendChild(p);
+  }
+
+  addSummary("How you're feeling", mood);
+  addSummary("Your day", day);
+  addSummary("Energy level", checkin.energy + " out of 10");
+  addSummary("What's affecting you", reasons);
+  addSummary("What's on your mind", checkin.thoughts);
+  addSummary("The hardest part", checkin.hardest);
+  addSummary("Something that went well", checkin.positive);
+  addSummary("What could help", help);
+
+  document.getElementById("focusText").textContent = focus;
+
+  document.getElementById("questions").classList.add("hidden");
+  document.getElementById("formActions").classList.add("hidden");
+  document.querySelector(".progress-area").classList.add("hidden");
+  document.getElementById("summary").style.display = "block";
+
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+function resetCheckin() {
+  Object.keys(answers).forEach(key => delete answers[key]);
+
+  document.querySelectorAll(".option").forEach(button => {
+    button.classList.remove("selected");
+  });
+
+  ["thoughts", "hardest", "positive"].forEach(id => {
+    document.getElementById(id).value = "";
+  });
+
+  energy.value = 5;
+  document.getElementById("energyValue").textContent = "5";
+
+  document.getElementById("summary").style.display = "none";
+  document.getElementById("questions").classList.remove("hidden");
+  document.getElementById("formActions").classList.remove("hidden");
+  document.querySelector(".progress-area").classList.remove("hidden");
+
+  updateProgress();
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+</script>
+
+</body>
+</html>
