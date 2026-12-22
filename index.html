@@ -4,397 +4,97 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EPwellness | Home</title>
-
+<title>EPwellness</title>
 <style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  font-family: Arial, sans-serif;
-  background: #f7f8f4;
-  color: #263b30;
-  line-height: 1.6;
-}
-
-nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 20px 8%;
-  background: white;
-  border-bottom: 1px solid #e6ebe5;
-  flex-wrap: wrap;
-  gap: 15px;
-}
-
-.logo {
-  font-size: 23px;
-  font-weight: bold;
-  color: #24563e;
-  text-decoration: none;
-}
-
-.nav-links {
-  display: flex;
-  gap: 23px;
-  flex-wrap: wrap;
-}
-
-.nav-links a {
-  text-decoration: none;
-  color: #526257;
-  font-size: 14px;
-}
-
-.nav-links a:hover,
-.nav-links a.active {
-  color: #24563e;
-  font-weight: bold;
-}
-
-main {
-  max-width: 1100px;
-  margin: auto;
-  padding: 50px 25px;
-}
-
-.hero {
-  background: #e6efe7;
-  border-radius: 25px;
-  padding: 65px 55px;
-  margin-bottom: 50px;
-}
-
-.eyebrow {
-  color: #54765e;
-  font-size: 13px;
-  font-weight: bold;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  margin-bottom: 15px;
-}
-
-h1 {
-  font-size: clamp(38px, 6vw, 62px);
-  line-height: 1.12;
-  max-width: 650px;
-  margin-bottom: 20px;
-  color: #214b35;
-}
-
-.hero p {
-  max-width: 600px;
-  color: #526257;
-  font-size: 17px;
-  margin-bottom: 28px;
-}
-
-.button {
-  display: inline-block;
-  background: #285b40;
-  color: white;
-  padding: 13px 23px;
-  border-radius: 30px;
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: bold;
-  transition: 0.2s;
-}
-
-.button:hover {
-  background: #193e2a;
-  transform: translateY(-2px);
-}
-
-.section-heading {
-  margin-bottom: 23px;
-}
-
-.section-heading h2 {
-  font-size: 29px;
-  margin-bottom: 7px;
-  color: #254a35;
-}
-
-.section-heading p {
-  color: #718075;
-}
-
-.cards {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
-  margin-bottom: 55px;
-}
-
-.card {
-  background: white;
-  border: 1px solid #e8ede7;
-  border-radius: 20px;
-  padding: 30px;
-  transition: 0.2s;
-}
-
-.card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 25px rgba(35, 65, 45, 0.07);
-}
-
-.card-icon {
-  font-size: 28px;
-  margin-bottom: 12px;
-}
-
-.card h3 {
-  font-size: 21px;
-  margin-bottom: 9px;
-}
-
-.card p {
-  color: #68766c;
-  font-size: 14px;
-  margin-bottom: 18px;
-}
-
-.card a {
-  color: #326748;
-  font-weight: bold;
-  text-decoration: none;
-  font-size: 14px;
-}
-
-.card a:hover {
-  text-decoration: underline;
-}
-
-.reminder {
-  background: #fff;
-  border-left: 5px solid #9db99e;
-  padding: 28px;
-  border-radius: 12px;
-  margin-bottom: 55px;
-}
-
-.reminder h3 {
-  margin-bottom: 8px;
-  color: #315b3e;
-}
-
-.reminder p {
-  color: #68766c;
-}
-
-.about {
-  padding: 10px 0 35px;
-  max-width: 800px;
-}
-
-.about h2 {
-  font-size: 29px;
-  margin-bottom: 15px;
-  color: #254a35;
-}
-
-.about p {
-  color: #68766c;
-  margin-bottom: 14px;
-}
-
-.how-it-works {
-  background: #eaf0e9;
-  border-radius: 20px;
-  padding: 30px;
-  margin: 35px 0 50px;
-}
-
-.how-it-works h2 {
-  font-size: 25px;
-  margin-bottom: 12px;
-}
-
-.how-it-works p {
-  color: #647269;
-  max-width: 750px;
-}
-
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #819087;
-  font-size: 13px;
-  border-top: 1px solid #e6ebe5;
-  background: white;
-}
-
-@media (max-width: 650px) {
-  nav {
-    padding: 18px 5%;
-  }
-
-  .nav-links {
-    gap: 13px;
-  }
-
-  main {
-    padding: 30px 18px;
-  }
-
-  .hero {
-    padding: 40px 25px;
-  }
-
-  .cards {
-    grid-template-columns: 1fr;
-  }
-}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f7f8f4;color:#263c30}
+nav{background:white;padding:20px 8%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:24px;font-weight:bold;color:#24563e}
+nav a{margin-left:17px;text-decoration:none;color:#405748;font-size:14px}
+main{max-width:1100px;margin:auto;padding:55px 25px}
+.hero{background:#e6efe7;border-radius:24px;padding:55px 40px}
+.hero h1{font-size:48px;max-width:600px;margin:0 0 15px}
+.hero p{max-width:600px;line-height:1.8;color:#526b58}
+.btn{display:inline-block;background:#24563e;color:white;padding:14px 22px;border-radius:10px;text-decoration:none;margin-top:12px}
+h2{font-size:27px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:25px}
+.card{background:white;padding:25px;border-radius:17px;box-shadow:0 3px 15px #263c3008}
+.card h3{color:#24563e}
+.card p{line-height:1.7;color:#66756a}
+.card a{color:#24563e;font-weight:bold;text-decoration:none}
+.section{margin-top:65px}
+.reminder{background:white;border-radius:18px;padding:28px;line-height:1.8;margin-top:35px}
+footer{text-align:center;color:#718075;padding:30px;font-size:13px}
+@media(max-width:600px){.hero h1{font-size:34px}.hero{padding:35px 25px}nav{padding:17px 5%}}
 </style>
 </head>
-
 <body>
-
 <nav>
-  <a class="logo" href="index.html">EPwellness.</a>
-
-  <div class="nav-links">
-    <a class="active" href="index.html">Home</a>
-    <a href="checkin.html">Check-In</a>
-    <a href="goals.html">Goals</a>
-    <a href="ai.html">Companion</a>
-    <a href="progress.html">Progress</a>
-  </div>
+<div class="logo">EPwellness</div>
+<div>
+<a href="index.html">Home</a>
+<a href="checkin.html">Check-In</a>
+<a href="goals.html">Goals</a>
+<a href="ai.html">Companion</a>
+<a href="progress.html">Progress</a>
+</div>
 </nav>
 
 <main>
+<section class="hero">
+<h1>Make a little time for yourself.</h1>
+<p>
+Between school, activities, friends, family, and everything else going on,
+it can be hard to slow down and think about how you're actually doing.
+EPwellness is a place to check in with yourself, work on personal goals,
+and keep track of how things are going.
+</p>
+<a class="btn" href="checkin.html">Start a check-in</a>
+</section>
 
-  <section class="hero">
-    <div class="eyebrow">Welcome to EPwellness</div>
+<section class="section">
+<h2>Where do you want to start?</h2>
+<div class="grid">
+<div class="card">
+<h3>Daily Check-In</h3>
+<p>Answer a few questions about your day and get feedback based on what you share.</p>
+<a href="checkin.html">Go to check-in →</a>
+</div>
+<div class="card">
+<h3>Personal Goals</h3>
+<p>Choose something you want to work on and find a realistic way to get started.</p>
+<a href="goals.html">View goals →</a>
+</div>
+<div class="card">
+<h3>Wellness Companion</h3>
+<p>Write about what's going on, ask questions, or get help thinking through your day.</p>
+<a href="ai.html">Open companion →</a>
+</div>
+<div class="card">
+<h3>My Progress</h3>
+<p>Look back at your check-ins and see the goals you've completed.</p>
+<a href="progress.html">See progress →</a>
+</div>
+</div>
+</section>
 
-    <h1>Make a little time for yourself.</h1>
+<div class="reminder">
+<h2>A reminder</h2>
+You don't need to be productive every second of the day.
+Rest, spending time with people you care about, and doing things you enjoy
+are important too. You don't have to have everything figured out.
+</div>
 
-    <p>
-      Between school, activities, friends, family, and everything
-      else going on, it can be hard to slow down and think about
-      how you're actually doing. EPwellness is a place where you
-      can check in with yourself, work on personal goals, and
-      keep track of your progress.
-    </p>
-
-    <a class="button" href="checkin.html">Start a check-in →</a>
-  </section>
-
-  <section class="section-heading">
-    <h2>What would you like to work on?</h2>
-    <p>
-      Everyone uses wellness tools differently. Start with whatever
-      feels most helpful today.
-    </p>
-  </section>
-
-  <section class="cards">
-
-    <div class="card">
-      <div class="card-icon">🌿</div>
-      <h3>Daily Check-In</h3>
-      <p>
-        Take a few minutes to think about your day. How are you
-        feeling? What's been going on? Is there anything you
-        want to get off your mind? Your answers can help you
-        understand what you might need.
-      </p>
-      <a href="checkin.html">Go to check-in →</a>
-    </div>
-
-    <div class="card">
-      <div class="card-icon">🎯</div>
-      <h3>Personal Goals</h3>
-      <p>
-        Maybe you want to get more organized, improve your routine,
-        make time for yourself, or work on something you've been
-        putting off. Choose a goal and find a small way to get started.
-      </p>
-      <a href="goals.html">Explore goals →</a>
-    </div>
-
-    <div class="card">
-      <div class="card-icon">💬</div>
-      <h3>Wellness Companion</h3>
-      <p>
-        Have a question or need to talk something through?
-        Write down what's on your mind and get ideas for dealing
-        with everyday situations, school stress, and busy schedules.
-      </p>
-      <a href="ai.html">Open companion →</a>
-    </div>
-
-    <div class="card">
-      <div class="card-icon">📈</div>
-      <h3>My Progress</h3>
-      <p>
-        See how many check-ins you've completed, look back at
-        previous reflections, and keep track of the goals you've
-        been working toward.
-      </p>
-      <a href="progress.html">View progress →</a>
-    </div>
-
-  </section>
-
-  <section class="reminder">
-    <h3>A thought to keep in mind</h3>
-    <p>
-      You don't need to be productive every second of the day.
-      Rest, spending time with people you care about, and doing
-      things you enjoy are important too.
-    </p>
-  </section>
-
-  <section class="about">
-    <div class="eyebrow">About the project</div>
-    <h2>Why EPwellness?</h2>
-
-    <p>
-      EPwellness was created around the idea that taking care of
-      yourself should be part of your everyday routine, not
-      something you only think about when life gets overwhelming.
-    </p>
-
-    <p>
-      It's easy to get caught up in schoolwork, deadlines,
-      extracurriculars, and responsibilities. Sometimes you
-      don't even realize how much you have going on until you
-      finally get a chance to slow down.
-    </p>
-
-    <p>
-      This website brings a few helpful things together in one
-      place. You can reflect on your day, set goals, write down
-      your thoughts, and look back at what you've accomplished.
-      The goal isn't to have a perfect routine or change everything
-      overnight. It's about finding little ways to take better
-      care of yourself.
-    </p>
-  </section>
-
-  <section class="how-it-works">
-    <h2>Getting started</h2>
-    <p>
-      Not sure where to begin? Try doing a check-in first.
-      It only takes a few minutes and gives you a chance to think
-      about how you're feeling and what you want to focus on.
-      From there, you can choose a goal or explore the other
-      parts of the website whenever you want.
-    </p>
-  </section>
-
+<section class="section">
+<h2>Why EPwellness?</h2>
+<p style="line-height:1.8;color:#66756a;max-width:750px">
+I created EPwellness because I wanted a place where people could keep track
+of their goals and have somewhere to reflect on how they're doing.
+It's meant to make taking care of yourself feel a little more manageable,
+not like another thing you have to get done.
+</p>
+</section>
 </main>
-
-<footer>
-  EPwellness · Check in, set goals, and make time for yourself.
-</footer>
-
+<footer>EPwellness · A space to check in with yourself</footer>
 </body>
 </html>
