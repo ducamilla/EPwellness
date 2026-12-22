@@ -1,158 +1,152 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Goals | EPwellness</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EPwellness | Goals</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:"Trebuchet MS",Arial,sans-serif;background:#f7f8f4;color:#293a30;line-height:1.7}
+*{box-sizing:border-box}
+body{margin:0;background:#f7f8f4;color:#26382e;font-family:"Trebuchet MS",Arial,sans-serif;line-height:1.7}
 h1,h2,h3,.logo{font-family:Georgia,"Times New Roman",serif;font-weight:normal}
-nav{background:white;padding:18px 8%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e7ebe5;position:sticky;top:0;z-index:5}
+nav{background:white;padding:18px 8%;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;border-bottom:1px solid #e5ebe4}
 .logo{font-size:25px;color:#174c38;text-decoration:none}
-.nav-links{display:flex;gap:22px;flex-wrap:wrap}
-.nav-links a{color:#526458;text-decoration:none;font-size:14px}
-.nav-links a:hover,.nav-links a.active{color:#174c38}
-main{max-width:1050px;margin:50px auto;padding:0 22px}
-.eyebrow{font-size:12px;letter-spacing:1.7px;color:#63836d;font-weight:bold}
-h1{font-size:40px;color:#174c38;margin:8px 0}
-.intro{color:#647368;margin-bottom:30px}
-.progress{background:#e8f1e9;padding:22px;border-radius:15px;margin-bottom:30px}
-.progress-top{display:flex;justify-content:space-between;margin-bottom:10px;font-size:14px}
-.track{height:9px;background:#d2e1d3;border-radius:20px;overflow:hidden}
-.fill{height:100%;width:0;background:#397653;transition:.3s}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-.card{background:white;border:1px solid #e6ebe5;border-radius:16px;padding:23px}
-.card h2{font-size:21px;color:#244b35;margin-bottom:8px}
-.card p{font-size:13px;color:#718075;margin-bottom:17px}
-label{display:block;font-size:13px;font-weight:bold;margin-bottom:7px;color:#526458}
-select{width:100%;padding:12px;border:1px solid #dce5dc;border-radius:9px;background:#fbfcfa;color:#34483a;font-family:inherit;font-size:14px;margin-bottom:14px}
-button{cursor:pointer;font-family:inherit}
-.complete{width:100%;border:0;border-radius:9px;padding:12px;background:#174c38;color:white;font-weight:bold}
-.complete:disabled{background:#e1eee2;color:#397653;cursor:default}
-.status{color:#397653;font-size:12px;margin-top:10px}
-.note{background:white;border:1px solid #e6ebe5;padding:25px;border-radius:15px;text-align:center;margin-top:30px}
-.note h2{color:#174c38;font-size:23px;margin-bottom:6px}
-.note p{font-size:13px;color:#718075}
-.companion{background:#e8f1e9;border-radius:16px;padding:30px;margin-top:22px}
-.companion h2{font-size:25px;color:#174c38;margin-bottom:8px}
-.companion p{font-size:14px;color:#526458;max-width:650px;margin-bottom:18px}
-.companion a{display:inline-block;background:#174c38;color:white;text-decoration:none;padding:12px 18px;border-radius:9px;font-size:14px}
-footer{text-align:center;padding:30px;color:#879187;font-size:12px}
-@media(max-width:700px){nav{flex-direction:column;align-items:flex-start;gap:12px}.grid{grid-template-columns:1fr}h1{font-size:33px}}
+.links{display:flex;gap:22px;flex-wrap:wrap}
+.links a{color:#385344;text-decoration:none;font-size:14px}
+main{max-width:900px;margin:auto;padding:45px 22px}
+h1{font-size:42px;color:#174c38;margin-bottom:8px}
+.intro{color:#657267;max-width:650px;margin-bottom:30px}
+.goal{background:white;border:1px solid #e5ebe4;border-radius:13px;padding:22px;margin-bottom:15px}
+.goal h3{color:#174c38;font-size:22px;margin:0 0 5px}
+.goal p{font-size:14px;color:#657267;margin:0 0 12px}
+select{padding:10px;border:1px solid #dce5dc;border-radius:7px;font:inherit;max-width:100%;background:white}
+.goal label{display:block;margin-top:12px;font-size:14px}
+input[type=checkbox]{accent-color:#276344}
+.progressbar{height:9px;background:#e5ebe4;border-radius:10px;overflow:hidden;margin:12px 0}
+.progressfill{height:100%;background:#6f9b7a;width:0;transition:width .2s}
+.companion{background:#e5f0e9;padding:28px;border-radius:14px;margin-top:35px}
+.companion h2{color:#174c38;margin-top:0}
+.companion a{color:#174c38;font-weight:bold}
+footer{text-align:center;padding:25px;color:#78877b;font-size:13px;border-top:1px solid #e5ebe4}
+@media(max-width:600px){nav{padding:15px 5%}.links{gap:12px}main{padding:30px 16px}h1{font-size:35px}}
 </style>
 </head>
 <body>
 <nav>
-<a href="index.html" class="logo">EPwellness</a>
-<div class="nav-links">
-<a href="index.html">Home</a>
-<a href="checkin.html">Check-In</a>
-<a href="goals.html" class="active">Goals</a>
-<a href="ai.html">Companion</a>
-<a href="progress.html">Progress</a>
+<a class="logo" href="index.html">EPwellness</a>
+<div class="links">
+<a href="index.html">Home</a><a href="checkin.html">Check-In</a><a href="goals.html">Goals</a><a href="ai.html">Companion</a><a href="progress.html">Progress</a>
 </div>
 </nav>
 
 <main>
-<div class="eyebrow">YOUR GOALS</div>
-<h1>What do you want to work on?</h1>
-<p class="intro">Choose a few things you'd like to focus on. They don't have to be big changes. Start with something that feels realistic for you.</p>
+<div class="eyebrow">Small steps still count</div>
+<h1>Things I want to work on</h1>
+<p class="intro">You don't need a huge list of goals. Pick something that would actually make your days a little better. You can change your mind whenever you need to.</p>
 
-<div class="progress">
-<div class="progress-top">
-<strong>My progress</strong>
-<span id="progressText">0 of 6 completed</span>
+<p id="count">0 of 6 goals completed</p>
+<div class="progressbar"><div class="progressfill" id="bar"></div></div>
+
+<div id="goals">
+<div class="goal" data-id="sleep">
+<h3>Get better sleep</h3><p>Make it easier to feel rested and ready for the day.</p>
+<select aria-label="Sleep goal">
+<option value="">Choose a small step</option>
+<option>Put my phone away before bed</option>
+<option>Try to go to bed at a consistent time</option>
+<option>Give myself time to wind down</option>
+</select>
+<label><input type="checkbox"> I've been working on this</label>
 </div>
-<div class="track"><div class="fill" id="fill"></div></div>
+<div class="goal" data-id="stress">
+<h3>Manage stress</h3><p>Find ways to deal with busy or overwhelming days.</p>
+<select aria-label="Stress goal">
+<option value="">Choose a small step</option>
+<option>Take a short break when I need one</option>
+<option>Write down what's stressing me out</option>
+<option>Talk to someone I trust</option>
+</select>
+<label><input type="checkbox"> I've been working on this</label>
 </div>
-
-<div class="grid" id="grid"></div>
-
-<div class="note">
-<h2>It's okay to take your time.</h2>
-<p>You don't have to finish everything at once. These goals are here to help you, not give you more things to worry about.</p>
+<div class="goal" data-id="school">
+<h3>Stay organized</h3><p>Make schoolwork feel a little more manageable.</p>
+<select aria-label="Organization goal">
+<option value="">Choose a small step</option>
+<option>Write down my assignments</option>
+<option>Start with the most important task</option>
+<option>Break a big assignment into smaller parts</option>
+</select>
+<label><input type="checkbox"> I've been working on this</label>
+</div>
+<div class="goal" data-id="downtime">
+<h3>Make time for myself</h3><p>Have time that isn't taken up by school or responsibilities.</p>
+<select aria-label="Personal time goal">
+<option value="">Choose a small step</option>
+<option>Make time for something I enjoy</option>
+<option>Take a break without feeling guilty</option>
+<option>Spend some time away from screens</option>
+</select>
+<label><input type="checkbox"> I've been working on this</label>
+</div>
+<div class="goal" data-id="active">
+<h3>Stay active</h3><p>Make movement part of my routine in a way that feels good.</p>
+<select aria-label="Activity goal">
+<option value="">Choose a small step</option>
+<option>Go for a walk</option>
+<option>Stretch when I need a break</option>
+<option>Make time for an activity I enjoy</option>
+</select>
+<label><input type="checkbox"> I've been working on this</label>
+</div>
+<div class="goal" data-id="selfcare">
+<h3>Take care of myself</h3><p>Pay more attention to what I need, both physically and mentally.</p>
+<select aria-label="Self-care goal">
+<option value="">Choose a small step</option>
+<option>Take a moment to check in with myself</option>
+<option>Ask for help when I need it</option>
+<option>Give myself a little time to recharge</option>
+</select>
+<label><input type="checkbox"> I've been working on this</label>
+</div>
 </div>
 
 <section class="companion">
-<h2>Want to talk something through?</h2>
-<p>If you're not sure where to start, or there's something you've been thinking about, you can use the Companion to write it down and work through your thoughts.</p>
+<h2>Need to talk something through?</h2>
+<p>Sometimes it's easier to figure out what you need after putting your thoughts into words. If something has been bothering you or you're not sure where to start, you can use the Companion to talk it through.</p>
 <a href="ai.html">Go to the Companion →</a>
 </section>
 </main>
-
 <footer>EPwellness · Made by Camilla Du</footer>
 
 <script>
-const goals=[
-{id:"sleep",title:"Better Sleep",desc:"Work on getting enough rest and having a routine that works for you.",actions:["Put my phone away before bed","Try to keep a regular bedtime","Make time to relax before sleeping","Give myself more time to rest"]},
-{id:"stress",title:"Manage Stress",desc:"Find ways to deal with busy days and things that have been on your mind.",actions:["Take a few minutes to reset","Write down what's stressing me out","Talk to someone I trust","Take a break when I need one"]},
-{id:"school",title:"Stay Organized",desc:"Make school and everything that comes with it feel a little more manageable.",actions:["Write down my assignments","Start an assignment I've been putting off","Organize my workspace","Make a list of what I need to do"]},
-{id:"downtime",title:"Make Time for Myself",desc:"Make room for things I enjoy outside of school and other responsibilities.",actions:["Spend time doing something I enjoy","Take a break from schoolwork","Make time for a hobby","Do something just for fun"]},
-{id:"active",title:"Stay Active",desc:"Find ways to move that I actually enjoy and can fit into my day.",actions:["Go for a walk","Stretch for a few minutes","Try an activity I enjoy","Take a movement break"]},
-{id:"selfcare",title:"Take Care of Myself",desc:"Pay more attention to what I need, both physically and mentally.",actions:["Spend some time outside","Remember to drink water","Check in with how I'm feeling","Make time for something I need"]}
-];
-
-const key="epWellnessGoals";
-let saved={};
-try{saved=JSON.parse(localStorage.getItem(key))||{}}catch(e){}
-
-function save(){localStorage.setItem(key,JSON.stringify(saved))}
-
-function render(){
-const grid=document.getElementById("grid");
-grid.innerHTML="";
-goals.forEach(g=>{
-const item=saved[g.id]||{};
-const card=document.createElement("section");
-card.className="card";
-const title=document.createElement("h2");
-title.textContent=g.title;
-const desc=document.createElement("p");
-desc.textContent=g.desc;
-const label=document.createElement("label");
-label.textContent="One thing I can work on:";
-label.htmlFor="action-"+g.id;
-const select=document.createElement("select");
-select.id="action-"+g.id;
-const empty=document.createElement("option");
-empty.value="";
-empty.textContent="Choose an action";
-select.appendChild(empty);
-g.actions.forEach(a=>{
-const option=document.createElement("option");
-option.value=a;
-option.textContent=a;
-select.appendChild(option);
+const goalCards=[...document.querySelectorAll(".goal")];
+function saveGoals(){
+const data={};
+goalCards.forEach(card=>{
+data[card.dataset.id]={
+action:card.querySelector("select").value,
+completed:card.querySelector("input[type=checkbox]").checked
+};
 });
-select.value=item.action||"";
-const btn=document.createElement("button");
-btn.className="complete";
-btn.textContent=item.completed?"Completed":"Mark as complete";
-btn.disabled=!item.action||item.completed;
-const status=document.createElement("div");
-status.className="status";
-status.textContent=item.completed?"You've checked this one off.":"";
-select.addEventListener("change",()=>{
-saved[g.id]={action:select.value,completed:false};
-save();
-render();
-});
-btn.addEventListener("click",()=>{
-if(!saved[g.id]?.action)return;
-saved[g.id].completed=true;
-save();
-render();
-});
-card.append(title,desc,label,select,btn,status);
-grid.appendChild(card);
-});
-const count=goals.filter(g=>saved[g.id]?.completed).length;
-document.getElementById("progressText").textContent=count+" of 6 completed";
-document.getElementById("fill").style.width=(count/6*100)+"%";
+localStorage.setItem("epWellnessGoals",JSON.stringify(data));
+updateProgress();
 }
-render();
+function updateProgress(){
+const done=goalCards.filter(card=>card.querySelector("input[type=checkbox]").checked).length;
+document.getElementById("count").textContent=done+" of 6 goals completed";
+document.getElementById("bar").style.width=(done/6*100)+"%";
+}
+let saved={};
+try{saved=JSON.parse(localStorage.getItem("epWellnessGoals"))||{}}catch(err){}
+goalCards.forEach(card=>{
+const item=saved[card.dataset.id];
+if(item){
+card.querySelector("select").value=item.action||"";
+card.querySelector("input[type=checkbox]").checked=!!item.completed;
+}
+card.querySelector("select").addEventListener("change",saveGoals);
+card.querySelector("input[type=checkbox]").addEventListener("change",saveGoals);
+});
+updateProgress();
 </script>
 </body>
 </html>
