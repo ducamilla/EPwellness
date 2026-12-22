@@ -1,268 +1,189 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Check-In | EPwellness</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EPwellness | Check-In</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:"Trebuchet MS",Arial,sans-serif;background:#f7f8f4;color:#293a30;line-height:1.7}
+*{box-sizing:border-box}
+body{margin:0;background:#f7f8f4;color:#26382e;font-family:"Trebuchet MS",Arial,sans-serif;line-height:1.7}
 h1,h2,h3,.logo{font-family:Georgia,"Times New Roman",serif;font-weight:normal}
-nav{background:white;padding:18px 8%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e7ebe5;position:sticky;top:0;z-index:5}
+nav{background:white;padding:18px 8%;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;border-bottom:1px solid #e5ebe4}
 .logo{font-size:25px;color:#174c38;text-decoration:none}
-.nav-links{display:flex;gap:22px;flex-wrap:wrap}
-.nav-links a{color:#526458;text-decoration:none;font-size:14px}
-.nav-links a:hover,.nav-links a.active{color:#174c38}
-main{max-width:800px;margin:45px auto;padding:0 22px}
-.eyebrow{font-size:12px;letter-spacing:1.7px;color:#63836d;font-weight:bold}
-h1{font-size:40px;color:#174c38;margin:8px 0}
-.intro{color:#647368;margin-bottom:28px}
-.card{background:white;border:1px solid #e6ebe5;border-radius:16px;padding:24px;margin-bottom:17px}
-.question h2{font-size:19px;color:#244b35;margin-bottom:13px}
-.question p{font-size:13px;color:#718075;margin-bottom:12px}
-.choices{display:flex;flex-wrap:wrap;gap:9px}
-.choice{border:1px solid #dce5dc;background:#fbfcfa;color:#526458;padding:10px 14px;border-radius:9px;cursor:pointer;font-family:inherit;font-size:13px}
-.choice.selected{background:#e5f0e9;border-color:#397653;color:#174c38;font-weight:bold}
-input[type=range]{width:100%;accent-color:#397653;margin:13px 0}
-.energy-value{color:#174c38;font-weight:bold;font-size:19px}
-.energy-labels{display:flex;justify-content:space-between;color:#718075;font-size:12px}
-textarea{width:100%;min-height:65px;padding:12px;border:1px solid #dce5dc;border-radius:9px;resize:vertical;font:inherit;font-size:14px;background:#fbfcfa}
-.submit{width:100%;padding:15px;border:0;border-radius:10px;background:#174c38;color:white;font-family:inherit;font-size:15px;cursor:pointer}
-.submit:hover{background:#286347}
-.error{color:#a33d3d;font-size:13px;margin-top:10px;display:none}
-.result{display:none;background:white;border:1px solid #dce8dc;border-radius:16px;padding:28px;margin-top:20px}
-.result h2{font-size:25px;color:#174c38}
-.result p{color:#647368;margin:10px 0}
-.feedback{background:#edf4ed;padding:17px;border-radius:11px;margin:17px 0}
-.feedback strong{color:#244b35}
-.next{display:inline-block;background:#174c38;color:white;text-decoration:none;padding:13px 19px;border-radius:9px;font-size:14px;margin-top:10px}
-footer{text-align:center;padding:30px;color:#879187;font-size:12px}
-@media(max-width:700px){nav{flex-direction:column;align-items:flex-start;gap:12px}h1{font-size:33px}.card{padding:19px}}
+.links{display:flex;gap:22px;flex-wrap:wrap}
+.links a{color:#385344;text-decoration:none;font-size:14px}
+main{max-width:760px;margin:auto;padding:45px 22px}
+h1{font-size:42px;color:#174c38;margin-bottom:8px}
+.intro{color:#657267;margin-bottom:30px}
+form,.result{background:white;padding:30px;border:1px solid #e5ebe4;border-radius:15px}
+.question{margin-bottom:27px}
+.question h3{font-size:20px;color:#174c38;margin:0 0 10px}
+.options{display:flex;flex-wrap:wrap;gap:9px}
+.options label{display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border:1px solid #dce5dc;border-radius:8px;cursor:pointer;font-size:14px}
+input[type=radio],input[type=checkbox]{accent-color:#276344}
+input[type=range]{width:100%;accent-color:#276344}
+textarea{width:100%;min-height:85px;padding:12px;border:1px solid #dce5dc;border-radius:8px;font:inherit;resize:vertical}
+button,.button{border:0;background:#174c38;color:white;padding:12px 22px;border-radius:7px;font:inherit;cursor:pointer;text-decoration:none;display:inline-block}
+button:hover,.button:hover{background:#286548}
+.small{font-size:13px;color:#78877b}
+#energyValue{font-weight:bold;color:#174c38}
+.result h2{color:#174c38;font-size:29px}
+footer{text-align:center;padding:25px;color:#78877b;font-size:13px;border-top:1px solid #e5ebe4}
+@media(max-width:600px){nav{padding:15px 5%}.links{gap:12px}main{padding:30px 16px}form,.result{padding:21px}h1{font-size:35px}}
 </style>
 </head>
 <body>
 <nav>
-<a href="index.html" class="logo">EPwellness</a>
-<div class="nav-links">
-<a href="index.html">Home</a>
-<a href="checkin.html" class="active">Check-In</a>
-<a href="goals.html">Goals</a>
-<a href="ai.html">Companion</a>
-<a href="progress.html">Progress</a>
+<a class="logo" href="index.html">EPwellness</a>
+<div class="links">
+<a href="index.html">Home</a><a href="checkin.html">Check-In</a><a href="goals.html">Goals</a><a href="ai.html">Companion</a><a href="progress.html">Progress</a>
 </div>
 </nav>
 
 <main>
-<div class="eyebrow">DAILY CHECK-IN</div>
-<h1>How are you doing?</h1>
-<p class="intro">Take a few minutes to check in. Just choose the answers that feel closest to how things have been going.</p>
+<div class="eyebrow">Take a minute</div>
+<h1>How have you been, really?</h1>
+<p class="intro">You don't need to overthink your answers. Just choose what feels closest to how things have been today. This is for you, so be honest.</p>
 
 <form id="checkinForm">
-<section class="card">
 <div class="question">
-<h2>1. How are you feeling today?</h2>
-<div class="choices" data-field="mood">
-<button type="button" class="choice">Really good</button>
-<button type="button" class="choice">Pretty good</button>
-<button type="button" class="choice">Okay</button>
-<button type="button" class="choice">Not great</button>
-<button type="button" class="choice">Having a hard day</button>
+<h3>1. How are you feeling today?</h3>
+<div class="options">
+<label><input type="radio" name="mood" value="Really good" required> Really good</label>
+<label><input type="radio" name="mood" value="Pretty good"> Pretty good</label>
+<label><input type="radio" name="mood" value="Okay"> Okay</label>
+<label><input type="radio" name="mood" value="Not great"> Not great</label>
+<label><input type="radio" name="mood" value="Having a hard day"> Having a hard day</label>
 </div>
 </div>
-</section>
 
-<section class="card">
 <div class="question">
-<h2>2. How has your day been?</h2>
-<div class="choices" data-field="day">
-<button type="button" class="choice">Better than expected</button>
-<button type="button" class="choice">Pretty normal</button>
-<button type="button" class="choice">Busy</button>
-<button type="button" class="choice">Stressful</button>
-<button type="button" class="choice">Not the best</button>
+<h3>2. How has your day been?</h3>
+<div class="options">
+<label><input type="radio" name="day" value="Better than expected" required> Better than expected</label>
+<label><input type="radio" name="day" value="Pretty normal"> Pretty normal</label>
+<label><input type="radio" name="day" value="Busy"> Busy</label>
+<label><input type="radio" name="day" value="Stressful"> Stressful</label>
+<label><input type="radio" name="day" value="Not the best"> Not the best</label>
 </div>
 </div>
-</section>
 
-<section class="card">
 <div class="question">
-<h2>3. How much energy do you have?</h2>
-<div class="energy-value" id="energyValue">5 / 10</div>
+<h3>3. How much energy do you have?</h3>
+<p><span id="energyValue">5</span> out of 10</p>
 <input type="range" id="energy" min="1" max="10" value="5">
-<div class="energy-labels"><span>Not much</span><span>A lot</span></div>
 </div>
-</section>
 
-<section class="card">
 <div class="question">
-<h2>4. What's been affecting your day?</h2>
-<p>You can choose more than one.</p>
-<div class="choices" data-field="factors" data-multiple="true">
-<button type="button" class="choice">School</button>
-<button type="button" class="choice">Family</button>
-<button type="button" class="choice">Friends</button>
-<button type="button" class="choice">Activities</button>
-<button type="button" class="choice">Sleep</button>
-<button type="button" class="choice">Stress</button>
-<button type="button" class="choice">Free time</button>
-<button type="button" class="choice">Something else</button>
+<h3>4. What's been taking up most of your attention?</h3>
+<div class="options">
+<label><input type="checkbox" name="affecting" value="School"> School</label>
+<label><input type="checkbox" name="affecting" value="Family"> Family</label>
+<label><input type="checkbox" name="affecting" value="Friends"> Friends</label>
+<label><input type="checkbox" name="affecting" value="Activities"> Activities</label>
+<label><input type="checkbox" name="affecting" value="Sleep"> Sleep</label>
+<label><input type="checkbox" name="affecting" value="Stress"> Stress</label>
+<label><input type="checkbox" name="affecting" value="Free time"> Free time</label>
+<label><input type="checkbox" name="affecting" value="Other things"> Other things</label>
 </div>
 </div>
-</section>
 
-<section class="card">
 <div class="question">
-<h2>5. What's been on your mind?</h2>
-<div class="choices" data-field="mind">
-<button type="button" class="choice">Schoolwork</button>
-<button type="button" class="choice">Relationships</button>
-<button type="button" class="choice">The future</button>
-<button type="button" class="choice">A lot of things</button>
-<button type="button" class="choice">Nothing in particular</button>
+<h3>5. What's been on your mind?</h3>
+<div class="options">
+<label><input type="radio" name="thoughts" value="Schoolwork" required> Schoolwork</label>
+<label><input type="radio" name="thoughts" value="Relationships"> Relationships</label>
+<label><input type="radio" name="thoughts" value="The future"> The future</label>
+<label><input type="radio" name="thoughts" value="A lot of things"> A lot of things</label>
+<label><input type="radio" name="thoughts" value="Nothing in particular"> Nothing in particular</label>
 </div>
 </div>
-</section>
 
-<section class="card">
 <div class="question">
-<h2>6. Do you know why you've been feeling this way?</h2>
-<div class="choices" data-field="reason">
-<button type="button" class="choice">Too much going on</button>
-<button type="button" class="choice">Something happened today</button>
-<button type="button" class="choice">I've been tired</button>
-<button type="button" class="choice">I'm worried about something</button>
-<button type="button" class="choice">I'm not really sure</button>
+<h3>6. Do you know why you've been feeling this way?</h3>
+<div class="options">
+<label><input type="radio" name="reason" value="I have too much going on" required> Too much going on</label>
+<label><input type="radio" name="reason" value="Something happened"> Something happened</label>
+<label><input type="radio" name="reason" value="I've been tired"> I've been tired</label>
+<label><input type="radio" name="reason" value="I'm worried about something"> I'm worried about something</label>
+<label><input type="radio" name="reason" value="I'm not sure"> I'm not sure</label>
 </div>
 </div>
-</section>
 
-<section class="card">
 <div class="question">
-<h2>7. What would help right now?</h2>
-<div class="choices" data-field="need">
-<button type="button" class="choice">A break</button>
-<button type="button" class="choice">Time to myself</button>
-<button type="button" class="choice">Getting organized</button>
-<button type="button" class="choice">Someone to talk to</button>
-<button type="button" class="choice">More rest</button>
-<button type="button" class="choice">Something fun</button>
-<button type="button" class="choice">Taking things slowly</button>
+<h3>7. What would help right now?</h3>
+<div class="options">
+<label><input type="radio" name="help" value="A break" required> A break</label>
+<label><input type="radio" name="help" value="Time to myself"> Time to myself</label>
+<label><input type="radio" name="help" value="Getting organized"> Getting organized</label>
+<label><input type="radio" name="help" value="Someone to talk to"> Someone to talk to</label>
+<label><input type="radio" name="help" value="More rest"> More rest</label>
+<label><input type="radio" name="help" value="Something fun"> Something fun</label>
+<label><input type="radio" name="help" value="Taking things slowly"> Taking things slowly</label>
 </div>
 </div>
-</section>
 
-<section class="card">
 <div class="question">
-<h2>8. Anything else?</h2>
-<p>This is optional. You can leave it blank.</p>
-<textarea id="extra" maxlength="300" placeholder="Write a little here..."></textarea>
+<h3>8. Anything else you want to get off your mind?</h3>
+<textarea id="extra" maxlength="500" placeholder="You can keep it short. This is optional."></textarea>
+<p class="small">You don't have to explain everything.</p>
 </div>
-</section>
 
-<button type="submit" class="submit">Finish check-in</button>
-<p class="error" id="error">Please answer questions 1, 2, and 7 before continuing.</p>
+<button type="submit">Finish check-in</button>
 </form>
 
-<section class="result" id="result">
-<div class="eyebrow">YOUR CHECK-IN</div>
-<h2>Thanks for taking a minute.</h2>
-<p id="resultMessage"></p>
-<div class="feedback">
-<strong>A thought to take with you</strong>
-<p id="reminder"></p>
-</div>
-<p id="focus"></p>
-<a href="goals.html" class="next">Continue to Goals →</a>
+<section class="result" id="result" hidden>
+<h2>Thanks for checking in.</h2>
+<p id="feedback"></p>
+<p id="suggestion"></p>
+<a class="button" href="goals.html">Continue to Goals</a>
 </section>
 </main>
-
 <footer>EPwellness · Made by Camilla Du</footer>
 
 <script>
-const answers={};
-
-document.querySelectorAll(".choices").forEach(group=>{
-group.addEventListener("click",e=>{
-const btn=e.target.closest(".choice");
-if(!btn)return;
-const field=group.dataset.field;
-if(group.dataset.multiple==="true"){
-btn.classList.toggle("selected");
-answers[field]=[...group.querySelectorAll(".choice.selected")].map(b=>b.textContent.trim());
-}else{
-group.querySelectorAll(".choice").forEach(b=>b.classList.remove("selected"));
-btn.classList.add("selected");
-answers[field]=btn.textContent.trim();
-}
-});
-});
-
 const energy=document.getElementById("energy");
-energy.addEventListener("input",()=>{
-document.getElementById("energyValue").textContent=energy.value+" / 10";
-});
+energy.addEventListener("input",()=>document.getElementById("energyValue").textContent=energy.value);
 
-function makeFeedback(a){
-let message,reminder,focus;
-if(a.mood==="Really good"||a.mood==="Pretty good"){
-message="It sounds like things have been going pretty well. It's worth noticing the good parts of your day, even if they seem small.";
-reminder="You don't have to make every day productive for it to be a good day.";
-}else if(a.mood==="Okay"){
-message="Sounds like today has been somewhere in the middle. That's normal, too. Not every day has to be exciting or go perfectly.";
-reminder="You can take things as they come instead of expecting yourself to have everything figured out.";
-}else{
-message="It sounds like today hasn't been the easiest. You don't have to figure everything out right now.";
-reminder="It's okay to take a step back and talk to someone you trust if things feel like a lot.";
-}
-if(a.energy<=3){
-focus="Since your energy is low, it might help to keep things simple and give yourself some time to rest.";
-}else if(a.day==="Stressful"||a.day==="Not the best"||a.reason==="Too much going on"){
-focus="You mentioned having a lot going on. Try picking one thing to focus on instead of worrying about everything at once.";
-}else if(a.need==="Getting organized"){
-focus="Try writing down what needs to get done and choosing one thing to start with.";
-}else if(a.need==="Someone to talk to"){
-focus="It might help to reach out to someone you trust and talk about what's been going on.";
-}else if(a.need==="Something fun"){
-focus="Make some time for something you actually enjoy. It doesn't have to be a big plan.";
-}else if(a.need==="A break"||a.need==="More rest"){
-focus="Give yourself a little time away from your responsibilities if you can. Taking a break is okay.";
-}else{
-focus="Think about one small thing that would make the rest of your day a little easier.";
-}
-return{message,reminder,focus};
-}
-
-document.getElementById("checkinForm").addEventListener("submit",e=>{
+document.getElementById("checkinForm").addEventListener("submit",function(e){
 e.preventDefault();
-if(!answers.mood||!answers.day||!answers.need){
-document.getElementById("error").style.display="block";
-return;
-}
-document.getElementById("error").style.display="none";
+const get=name=>document.querySelector('input[name="'+name+'"]:checked').value;
+const mood=get("mood");
+const day=get("day");
+const reason=get("reason");
+const help=get("help");
+const affecting=[...document.querySelectorAll('input[name="affecting"]:checked')].map(x=>x.value);
 const entry={
-date:new Date().toISOString(),
-mood:answers.mood,
-day:answers.day,
-energy:Number(energy.value),
-factors:answers.factors||[],
-mind:answers.mind||"",
-reason:answers.reason||"",
-need:answers.need,
-extra:document.getElementById("extra").value.trim()
+date:new Date().toLocaleDateString(),
+mood,day,energy:Number(energy.value),
+reason,help,affecting,
+thoughts:get("thoughts"),
+extra:document.getElementById("extra").value
 };
-let history=[];
-try{history=JSON.parse(localStorage.getItem("epWellnessCheckins"))||[]}catch(e){}
-history.push(entry);
-localStorage.setItem("epWellnessCheckins",JSON.stringify(history));
+let records=[];
+try{records=JSON.parse(localStorage.getItem("epWellnessCheckins"))||[]}catch(err){}
+records.push(entry);
+localStorage.setItem("epWellnessCheckins",JSON.stringify(records));
 localStorage.setItem("epWellnessCheckin",JSON.stringify(entry));
 
-const result=makeFeedback(entry);
-document.getElementById("resultMessage").textContent=result.message;
-document.getElementById("reminder").textContent=result.reminder;
-document.getElementById("focus").textContent=result.focus;
-document.getElementById("checkinForm").style.display="none";
-document.getElementById("result").style.display="block";
+let feedback="";
+if(mood==="Really good"||mood==="Pretty good"){
+feedback="It sounds like today has been going pretty well. It's okay to enjoy that without feeling like you need to make the most of every second.";
+}else if(mood==="Okay"){
+feedback="An okay day is still a day. You don't have to turn it into something amazing for it to count.";
+}else{
+feedback="It sounds like today hasn't been the easiest. Try not to put pressure on yourself to fix everything at once.";
+}
+if(Number(energy.value)<=3){
+feedback+=" Your energy seems low, so giving yourself a little breathing room might help.";
+}else if(Number(energy.value)>=8){
+feedback+=" You seem to have some energy today. You could use a bit of it on something that matters to you.";
+}
+
+document.getElementById("feedback").textContent=feedback;
+document.getElementById("suggestion").textContent="You said that what would help most is: "+help+". Maybe start there, even if it's just a small step.";
+document.getElementById("checkinForm").hidden=true;
+document.getElementById("result").hidden=false;
 window.scrollTo({top:0,behavior:"smooth"});
 });
 </script>
