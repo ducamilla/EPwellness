@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EPwellness | Daily Check-In</title>
+<title>EPwellness | Check-In</title>
 
 <style>
 * {
@@ -213,18 +213,16 @@ input[type="range"] {
   flex-wrap: wrap;
 }
 
-button {
-  font-family: Arial, sans-serif;
-}
-
 .primary-button,
 .secondary-button {
+  display: inline-block;
   padding: 13px 22px;
   border-radius: 30px;
   border: none;
   cursor: pointer;
   font-weight: bold;
   font-size: 14px;
+  text-decoration: none;
 }
 
 .primary-button {
@@ -322,12 +320,13 @@ footer {
 <main>
 
   <section class="intro">
-    <div class="eyebrow">Your daily reflection</div>
-    <h1>Let's check in.</h1>
+    <div class="eyebrow">Daily check-in</div>
+    <h1>How are you doing, really?</h1>
     <p>
-      Before moving on with your day, take a little time to think
-      about how things have been going. There are no right or wrong
-      answers, and you don't have to share anything you don't want to.
+      Some days are great, some are stressful, and some are just
+      somewhere in between. Take a few minutes to think about how
+      things have been going. You can write as much or as little
+      as you want. This is just a space for you.
     </p>
   </section>
 
@@ -344,99 +343,104 @@ footer {
   <div id="questions">
 
     <section class="question-card">
-      <div class="question-number">QUESTION 01</div>
+      <div class="question-number">01 / 08</div>
       <h2>How are you feeling today?</h2>
-      <p>Choose the one that comes closest to how you feel.</p>
+      <p>Pick whichever one feels closest to how you're feeling.</p>
       <div class="options" data-question="mood">
-        <button class="option">😊 Great</button>
-        <button class="option">🙂 Good</button>
+        <button class="option">😊 Really good</button>
+        <button class="option">🙂 Pretty good</button>
         <button class="option">😐 Okay</button>
         <button class="option">😕 Not great</button>
-        <button class="option">😔 Difficult</button>
+        <button class="option">😔 Having a hard day</button>
       </div>
     </section>
 
     <section class="question-card">
-      <div class="question-number">QUESTION 02</div>
-      <h2>How has your day been?</h2>
-      <p>Think about everything that has happened so far.</p>
+      <div class="question-number">02 / 08</div>
+      <h2>How has your day been so far?</h2>
+      <p>Think about school, activities, people, and everything else.</p>
       <div class="options" data-question="day">
-        <button class="option">Really good</button>
-        <button class="option">Pretty good</button>
-        <button class="option">Just okay</button>
-        <button class="option">A little stressful</button>
-        <button class="option">Really difficult</button>
+        <button class="option">Better than expected</button>
+        <button class="option">Pretty normal</button>
+        <button class="option">A little busy</button>
+        <button class="option">Stressful</button>
+        <button class="option">Not the best</button>
       </div>
     </section>
 
     <section class="question-card">
-      <div class="question-number">QUESTION 03</div>
+      <div class="question-number">03 / 08</div>
       <h2>How much energy do you have?</h2>
-      <p>There is no ideal number. Just choose what feels accurate.</p>
+      <p>How are you feeling physically and mentally right now?</p>
       <div class="energy-display"><span id="energyValue">5</span> / 10</div>
       <input id="energy" type="range" min="1" max="10" value="5">
       <div class="range-labels">
-        <span>Very little energy</span>
-        <span>A lot of energy</span>
+        <span>Not much</span>
+        <span>A lot</span>
       </div>
     </section>
 
     <section class="question-card">
-      <div class="question-number">QUESTION 04</div>
-      <h2>What's been affecting how you feel?</h2>
-      <p>You can choose more than one.</p>
+      <div class="question-number">04 / 08</div>
+      <h2>What's been affecting your mood?</h2>
+      <p>You can pick more than one if a few things are going on.</p>
       <div class="options" data-question="reasons" data-multiple="true">
         <button class="option">School</button>
         <button class="option">Family</button>
         <button class="option">Friends</button>
-        <button class="option">Activities</button>
+        <button class="option">Sports or activities</button>
         <button class="option">Sleep</button>
         <button class="option">Stress</button>
-        <button class="option">Personal time</button>
+        <button class="option">Not having enough free time</button>
         <button class="option">Nothing specific</button>
       </div>
     </section>
 
     <section class="question-card">
-      <div class="question-number">QUESTION 05</div>
-      <h2>What's been on your mind?</h2>
+      <div class="question-number">05 / 08</div>
+      <h2>Is there anything on your mind?</h2>
       <p>
-        It could be something you're excited about, worried about,
-        or just something you keep thinking about.
+        Maybe something you're looking forward to, something that's
+        been bothering you, or something you haven't really had
+        time to think about.
       </p>
-      <textarea id="thoughts" placeholder="Write whatever comes to mind..."></textarea>
+      <textarea id="thoughts" placeholder="I've been thinking about..."></textarea>
     </section>
 
     <section class="question-card">
-      <div class="question-number">QUESTION 06</div>
+      <div class="question-number">06 / 08</div>
       <h2>What has been the hardest part of your day?</h2>
       <p>
-        Sometimes putting something into words can help you understand it.
+        It could be a situation, a responsibility, or just having
+        a lot to think about.
       </p>
-      <textarea id="hardest" placeholder="Today, one thing that was difficult was..."></textarea>
+      <textarea id="hardest" placeholder="One thing that has been difficult is..."></textarea>
     </section>
 
     <section class="question-card">
-      <div class="question-number">QUESTION 07</div>
-      <h2>What went well today?</h2>
+      <div class="question-number">07 / 08</div>
+      <h2>Was there anything good about today?</h2>
       <p>
-        It doesn't have to be something huge. Even a small positive moment counts.
+        It doesn't have to be a big accomplishment. Maybe you had
+        a good conversation, finished something you were putting
+        off, or just enjoyed a small moment.
       </p>
-      <textarea id="positive" placeholder="One thing that went well was..."></textarea>
+      <textarea id="positive" placeholder="Something good about today was..."></textarea>
     </section>
 
     <section class="question-card">
-      <div class="question-number">QUESTION 08</div>
-      <h2>What could help you right now?</h2>
-      <p>Choose anything that sounds helpful.</p>
+      <div class="question-number">08 / 08</div>
+      <h2>What do you think you need today?</h2>
+      <p>Choose anything that sounds like it would help.</p>
       <div class="options" data-question="help" data-multiple="true">
-        <button class="option">Take a break</button>
-        <button class="option">Get organized</button>
-        <button class="option">Talk to someone</button>
-        <button class="option">Get some rest</button>
-        <button class="option">Spend time outside</button>
-        <button class="option">Do something I enjoy</button>
-        <button class="option">Take things one step at a time</button>
+        <button class="option">A little break</button>
+        <button class="option">Some time to myself</button>
+        <button class="option">Help getting organized</button>
+        <button class="option">Someone to talk to</button>
+        <button class="option">More rest</button>
+        <button class="option">Time outside</button>
+        <button class="option">Something fun to do</button>
+        <button class="option">Taking things slowly</button>
       </div>
     </section>
 
@@ -444,35 +448,34 @@ footer {
 
   <div class="actions" id="formActions">
     <button class="primary-button" onclick="finishCheckin()">
-      Finish my check-in →
+      Finish check-in →
     </button>
     <button class="secondary-button" onclick="resetCheckin()">
-      Start over
+      Clear answers
     </button>
   </div>
 
   <section class="summary" id="summary">
-    <div class="eyebrow">Your reflection</div>
-    <h2>Thanks for checking in.</h2>
+    <div class="eyebrow">Your answers</div>
+    <h2>Here's your check-in.</h2>
     <p>
-      Taking a few minutes to think about how you're doing is
-      something worth making time for.
+      Here's a little recap of what you shared. You can use it
+      to think about what you need for the rest of your day.
     </p>
 
     <div id="summaryContent"></div>
 
     <div class="summary-box">
-      <h3>A little focus for today 🌱</h3>
+      <h3>Something to focus on</h3>
       <p id="focusText"></p>
     </div>
 
     <div class="actions">
       <button class="primary-button" onclick="resetCheckin()">
-        Start another check-in
+        Do another check-in
       </button>
-      <a class="secondary-button" href="progress.html"
-         style="text-decoration:none;display:inline-block;">
-        View my progress →
+      <a class="secondary-button" href="progress.html">
+        My progress →
       </a>
     </div>
   </section>
@@ -480,7 +483,7 @@ footer {
 </main>
 
 <footer>
-  EPwellness · Take things one day at a time.
+  EPwellness · A place to focus on yourself.
 </footer>
 
 <script>
@@ -526,8 +529,6 @@ energy.addEventListener("input", () => {
 });
 
 function updateProgress() {
-  const total = 8;
-
   let count = 0;
 
   ["mood", "day", "energy", "reasons", "thoughts",
@@ -539,29 +540,24 @@ function updateProgress() {
   });
 
   document.getElementById("progressText").textContent =
-    count + " of " + total + " answered";
+    count + " of 8 answered";
 
   document.getElementById("progressFill").style.width =
-    (count / total * 100) + "%";
+    (count / 8 * 100) + "%";
 }
 
 function finishCheckin() {
-  const mood = answers.mood || "Not selected";
-  const day = answers.day || "Not selected";
-  const reasons = answers.reasons || [];
-  const help = answers.help || [];
-
   const checkin = {
     date: new Date().toLocaleDateString(),
     timestamp: Date.now(),
-    mood: mood,
-    day: day,
+    mood: answers.mood || "Not answered",
+    day: answers.day || "Not answered",
     energy: Number(energy.value),
-    reasons: reasons,
+    reasons: answers.reasons || [],
     thoughts: document.getElementById("thoughts").value.trim(),
     hardest: document.getElementById("hardest").value.trim(),
     positive: document.getElementById("positive").value.trim(),
-    help: help
+    help: answers.help || []
   };
 
   let history = [];
@@ -578,26 +574,25 @@ function finishCheckin() {
   localStorage.setItem("epWellnessCheckins", JSON.stringify(history));
   localStorage.setItem("epWellnessCheckin", JSON.stringify(checkin));
 
-  let focus = "Take a little time for yourself today. You don't have to do everything at once.";
+  let focus = "Think about what you need most right now and make a little time for it. You don't have to do everything today.";
 
-  if (mood.includes("Great") || mood.includes("Good")) {
-    focus = "Keep doing the things that have been making your day positive. Make some time to enjoy the good moments.";
-  } else if (mood.includes("Difficult") || mood.includes("Not great")) {
-    focus = "Try not to put too much pressure on yourself. Choose one manageable thing to focus on and give yourself time to recharge.";
+  if (checkin.mood.includes("Really good") || checkin.mood.includes("Pretty good")) {
+    focus = "Keep making time for the things you enjoy. If something went well today, take a moment to appreciate it.";
+  } else if (checkin.mood.includes("hard day") || checkin.mood.includes("Not great")) {
+    focus = "Try to take some pressure off yourself today. Focus on what's most important and give yourself time to rest.";
   } else if (checkin.energy <= 3) {
-    focus = "Your energy is on the lower side today, so try to make room for rest and take your tasks one at a time.";
+    focus = "You might need a slower day. Try to take a break, get some rest, and avoid putting too much on your plate.";
   }
 
-  if (help.includes("Get organized")) {
-    focus = "Choose one thing you need to get done and make a simple plan for it. You don't need to organize your entire day at once.";
-  } else if (help.includes("Talk to someone")) {
-    focus = "Consider reaching out to someone you trust. You don't have to figure everything out by yourself.";
-  } else if (help.includes("Take a break")) {
-    focus = "Give yourself a real break, even if it's just a few minutes away from everything you have going on.";
+  if (checkin.help.includes("Help getting organized")) {
+    focus = "Write down what you need to get done and choose one thing to start with. Breaking things up can make a busy day feel easier.";
+  } else if (checkin.help.includes("Someone to talk to")) {
+    focus = "If something has been bothering you, consider talking to someone you trust. Sometimes it helps to get another perspective.";
+  } else if (checkin.help.includes("A little break")) {
+    focus = "Give yourself a little time away from everything. Even a short break can help when you have a lot going on.";
   }
 
   const content = document.getElementById("summaryContent");
-
   content.innerHTML = "";
 
   function addSummary(label, value) {
@@ -606,17 +601,18 @@ function finishCheckin() {
     const p = document.createElement("p");
     p.textContent = label + ": " +
       (Array.isArray(value) ? value.join(", ") : value);
+
     content.appendChild(p);
   }
 
-  addSummary("How you're feeling", mood);
-  addSummary("Your day", day);
+  addSummary("How you're feeling", checkin.mood);
+  addSummary("Your day", checkin.day);
   addSummary("Energy level", checkin.energy + " out of 10");
-  addSummary("What's affecting you", reasons);
+  addSummary("What's affecting you", checkin.reasons);
   addSummary("What's on your mind", checkin.thoughts);
   addSummary("The hardest part", checkin.hardest);
-  addSummary("Something that went well", checkin.positive);
-  addSummary("What could help", help);
+  addSummary("Something good", checkin.positive);
+  addSummary("What you need", checkin.help);
 
   document.getElementById("focusText").textContent = focus;
 
