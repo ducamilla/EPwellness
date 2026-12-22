@@ -23,9 +23,8 @@ h1{font-size:39px;color:#174c38;margin:8px 0}
 .fill{height:100%;width:0;background:#397653;transition:.3s}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
 .card{background:white;border:1px solid #e6ebe5;border-radius:17px;padding:23px}
-.card h2{font-size:19px;color:#244b35;margin:8px 0}
+.card h2{font-size:19px;color:#244b35;margin-bottom:8px}
 .card p{font-size:13px;color:#718075;margin-bottom:17px}
-.icon{font-size:27px}
 label{display:block;font-size:13px;font-weight:bold;margin-bottom:7px;color:#526458}
 select{width:100%;padding:12px;border:1px solid #dce5dc;border-radius:10px;background:#fbfcfa;color:#34483a;font-size:14px;margin-bottom:14px}
 button{cursor:pointer}
@@ -35,11 +34,16 @@ button{cursor:pointer}
 .note{background:white;border:1px solid #e6ebe5;padding:25px;border-radius:16px;text-align:center;margin-top:30px}
 .note h2{color:#174c38;font-size:19px;margin-bottom:6px}
 .note p{font-size:13px;color:#718075}
+.companion{background:#e8f1e9;border-radius:17px;padding:30px;margin-top:22px}
+.companion h2{font-size:22px;color:#174c38;margin-bottom:8px}
+.companion p{font-size:14px;color:#526458;max-width:600px;margin-bottom:18px}
+.companion a{display:inline-block;background:#174c38;color:white;text-decoration:none;padding:12px 18px;border-radius:9px;font-size:14px;font-weight:bold}
 footer{text-align:center;padding:30px;color:#879187;font-size:12px}
 @media(max-width:700px){nav{flex-direction:column;align-items:flex-start;gap:12px}.grid{grid-template-columns:1fr}h1{font-size:32px}}
 </style>
 </head>
 <body>
+
 <nav>
 <a href="index.html" class="logo">EPwellness</a>
 <div class="nav-links">
@@ -52,98 +56,122 @@ footer{text-align:center;padding:30px;color:#879187;font-size:12px}
 </nav>
 
 <main>
-<div class="eyebrow">SMALL STEPS ADD UP</div>
-<h1>My Goals</h1>
-<p class="intro">Choose something you'd like to work on. Pick one action that feels realistic and mark it complete when you're done.</p>
+<div class="eyebrow">YOUR GOALS</div>
+<h1>What do you want to work on?</h1>
+<p class="intro">You don't need to change everything at once. Start with a few small things that you actually want to work on.</p>
 
 <div class="progress">
 <div class="progress-top">
-<strong>Your progress</strong>
+<strong>My progress</strong>
 <span id="progressText">0 of 6 completed</span>
 </div>
-<div class="track"><div class="fill" id="fill"></div></div>
+<div class="track">
+<div class="fill" id="fill"></div>
+</div>
 </div>
 
 <div class="grid" id="grid"></div>
 
 <div class="note">
-<h2>You don't have to do everything.</h2>
-<p>These goals are here to support you, not add more pressure to your day.</p>
+<h2>Remember, this is your own progress.</h2>
+<p>Some days you'll get more done than others. That's okay. You can always come back to these goals when you're ready.</p>
 </div>
+
+<section class="companion">
+<h2>Want to talk something through?</h2>
+<p>If you're not sure where to start, or just want to get something off your mind, you can visit the Companion. It's a place to write about what's going on and think through what might help.</p>
+<a href="ai.html">Go to the Companion →</a>
+</section>
+
 </main>
 
 <footer>EPwellness · Made by Camilla Du</footer>
 
 <script>
 const goals=[
-{id:"sleep",icon:"🌙",title:"Better Sleep",desc:"Build habits that help you feel rested.",actions:["Put my phone away before bed","Try a consistent bedtime","Create a relaxing bedtime routine","Make more time to rest"]},
-{id:"stress",icon:"🌿",title:"Manage Stress",desc:"Find ways to make difficult days easier.",actions:["Take a few minutes to reset","Write down what's stressing me out","Talk to someone I trust","Take a short break"]},
-{id:"school",icon:"📚",title:"Stay Organized",desc:"Make schoolwork feel more manageable.",actions:["Write down my assignments","Start one assignment I've been avoiding","Organize my workspace","Make a to-do list for tomorrow"]},
-{id:"downtime",icon:"☁️",title:"More Time for Myself",desc:"Make room for things you enjoy.",actions:["Spend time doing a hobby","Take a break without worrying about work","Make time for something fun","Spend some quiet time alone"]},
-{id:"active",icon:"🏃",title:"Stay Active",desc:"Find enjoyable ways to move.",actions:["Go for a walk","Stretch for a few minutes","Try an activity I enjoy","Take a movement break"]},
-{id:"selfcare",icon:"💚",title:"Take Care of Myself",desc:"Pay attention to what you need.",actions:["Spend time outside","Drink water throughout the day","Check in with how I'm feeling","Do something kind for myself"]}
+{id:"sleep",title:"Better Sleep",desc:"Work on getting enough rest and having a routine that works for you.",actions:["Put my phone away before bed","Try to keep a regular bedtime","Make time to relax before sleeping","Give myself more time to rest"]},
+{id:"stress",title:"Manage Stress",desc:"Find ways to deal with busy days and things that have been on your mind.",actions:["Take a few minutes to reset","Write down what's stressing me out","Talk to someone I trust","Take a break when I need one"]},
+{id:"school",title:"Stay Organized",desc:"Make school and everything that comes with it feel a little more manageable.",actions:["Write down my assignments","Start an assignment I've been putting off","Organize my workspace","Make a list of what I need to do"]},
+{id:"downtime",title:"Make Time for Myself",desc:"Make room for things I enjoy outside of school and other responsibilities.",actions:["Spend time doing something I enjoy","Take a break from schoolwork","Make time for a hobby","Do something just for fun"]},
+{id:"active",title:"Stay Active",desc:"Find ways to move that I actually enjoy and can fit into my day.",actions:["Go for a walk","Stretch for a few minutes","Try an activity I enjoy","Take a movement break"]},
+{id:"selfcare",title:"Take Care of Myself",desc:"Pay more attention to what I need, both physically and mentally.",actions:["Spend some time outside","Remember to drink water","Check in with how I'm feeling","Make time for something I need"]}
 ];
 
 const key="epWellnessGoals";
 let saved={};
 try{saved=JSON.parse(localStorage.getItem(key))||{}}catch(e){}
 
-function save(){localStorage.setItem(key,JSON.stringify(saved))}
+function save(){
+localStorage.setItem(key,JSON.stringify(saved));
+}
+
 function render(){
 const grid=document.getElementById("grid");
 grid.innerHTML="";
+
 goals.forEach(g=>{
 const item=saved[g.id]||{};
 const card=document.createElement("section");
 card.className="card";
-const icon=document.createElement("div");
-icon.className="icon";
-icon.textContent=g.icon;
+
 const title=document.createElement("h2");
 title.textContent=g.title;
+
 const desc=document.createElement("p");
 desc.textContent=g.desc;
+
 const label=document.createElement("label");
-label.textContent="Choose one action";
+label.textContent="One thing I can work on:";
 label.htmlFor="action-"+g.id;
+
 const select=document.createElement("select");
 select.id="action-"+g.id;
+
 const empty=document.createElement("option");
 empty.value="";
-empty.textContent="Choose an action...";
+empty.textContent="Choose an action";
 select.appendChild(empty);
+
 g.actions.forEach(a=>{
 const option=document.createElement("option");
 option.value=a;
 option.textContent=a;
 select.appendChild(option);
 });
+
 select.value=item.action||"";
+
 const btn=document.createElement("button");
 btn.className="complete";
-btn.textContent=item.completed?"✓ Completed":"Mark as complete";
+btn.textContent=item.completed?"Completed":"Mark as complete";
 btn.disabled=!item.action||item.completed;
+
 const status=document.createElement("div");
 status.className="status";
-status.textContent=item.completed?"Nice work! You completed this goal.":"";
+status.textContent=item.completed?"You've checked this one off.": "";
+
 select.addEventListener("change",()=>{
 saved[g.id]={action:select.value,completed:false};
 save();
 render();
 });
+
 btn.addEventListener("click",()=>{
 if(!saved[g.id]?.action)return;
 saved[g.id].completed=true;
 save();
 render();
 });
-card.append(icon,title,desc,label,select,btn,status);
+
+card.append(title,desc,label,select,btn,status);
 grid.appendChild(card);
 });
+
 const count=goals.filter(g=>saved[g.id]?.completed).length;
 document.getElementById("progressText").textContent=count+" of 6 completed";
 document.getElementById("fill").style.width=(count/6*100)+"%";
 }
+
 render();
 </script>
 </body>
