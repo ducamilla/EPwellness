@@ -3,51 +3,41 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Companion | EPwellness</title>
-
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f7f8f4;color:#24372d;line-height:1.6}
-nav{background:white;padding:18px 8%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e7ebe5}
-.logo{font-size:23px;font-weight:bold;color:#174c38;text-decoration:none}
-.nav-links{display:flex;gap:20px;flex-wrap:wrap}
+body{font-family:"Trebuchet MS",Arial,sans-serif;background:#f7f8f4;color:#293a30;line-height:1.7}
+h1,h2,h3,.logo{font-family:Georgia,"Times New Roman",serif;font-weight:normal}
+nav{background:white;padding:18px 8%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e7ebe5;position:sticky;top:0;z-index:5}
+.logo{font-size:25px;color:#174c38;text-decoration:none}
+.nav-links{display:flex;gap:22px;flex-wrap:wrap}
 .nav-links a{color:#526458;text-decoration:none;font-size:14px}
-.nav-links a:hover{color:#174c38}
-main{max-width:850px;margin:40px auto;padding:0 20px}
-.intro{text-align:center;margin-bottom:25px}
-.eyebrow{color:#63836d;font-size:12px;font-weight:bold;letter-spacing:1.5px}
-h1{color:#174c38;font-size:34px;margin:8px}
-.intro p{color:#718075;font-size:14px}
-.chat-card{background:white;border:1px solid #e5ebe4;border-radius:20px;overflow:hidden;box-shadow:0 5px 20px rgba(30,60,40,.04)}
-.chat-header{background:#e8f1e9;padding:18px 22px;display:flex;align-items:center;gap:12px}
-.avatar{width:43px;height:43px;border-radius:50%;background:#d0e3d2;display:flex;align-items:center;justify-content:center;font-size:21px}
-.chat-header h2{font-size:16px;color:#244b35}
-.chat-header p{font-size:12px;color:#718075}
-.messages{height:390px;overflow-y:auto;padding:22px;background:#fff}
-.message{max-width:82%;padding:12px 15px;border-radius:15px;margin-bottom:14px;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
-.bot{background:#edf3ed;color:#344b39;border-bottom-left-radius:4px}
-.user{background:#174c38;color:white;margin-left:auto;border-bottom-right-radius:4px}
-.message small{display:block;font-size:10px;opacity:.65;margin-top:5px}
-.suggestions{padding:15px 20px 5px}
-.suggestions p{font-size:12px;color:#829084;margin-bottom:9px}
-.prompt-list{display:flex;gap:8px;flex-wrap:wrap}
-.prompt{border:1px solid #dce7dc;background:#fbfcfa;color:#46604c;padding:8px 12px;border-radius:20px;font-size:12px;cursor:pointer}
-.prompt:hover{background:#e8f1e9}
-.input-area{display:flex;gap:10px;padding:16px 20px 20px;border-top:1px solid #edf0ec}
-.input-area textarea{flex:1;resize:none;min-height:46px;max-height:110px;border:1px solid #dce5dc;border-radius:12px;padding:12px;font:inherit;font-size:14px;outline:none}
-.input-area textarea:focus{border-color:#719b7a}
-.send{border:0;background:#174c38;color:white;border-radius:11px;padding:0 19px;cursor:pointer;font-weight:bold}
-.send:hover{background:#286344}
-.clear-row{text-align:right;padding:0 20px 16px}
-.clear{border:0;background:none;color:#829084;font-size:12px;cursor:pointer}
-.clear:hover{color:#174c38}
-.note{font-size:11px;color:#879187;text-align:center;margin:15px 0 30px}
-footer{text-align:center;padding:25px;color:#879187;font-size:12px}
-@media(max-width:650px){nav{align-items:flex-start;flex-direction:column;gap:12px}h1{font-size:29px}.messages{height:420px}.input-area{padding:12px}}
+.nav-links a:hover,.nav-links a.active{color:#174c38}
+main{max-width:850px;margin:45px auto;padding:0 22px}
+.eyebrow{font-size:12px;letter-spacing:1.7px;color:#63836d;font-weight:bold}
+h1{font-size:40px;color:#174c38;margin:8px 0}
+.intro{color:#647368;margin-bottom:25px}
+.chat{background:white;border:1px solid #e6ebe5;border-radius:16px;overflow:hidden}
+.chat-header{padding:18px 22px;background:#e8f1e9;border-bottom:1px solid #dce8dc}
+.chat-header strong{font-family:Georgia,serif;color:#174c38;font-size:19px;font-weight:normal}
+.chat-header p{font-size:12px;color:#647368}
+.messages{height:390px;overflow-y:auto;padding:22px;display:flex;flex-direction:column;gap:13px}
+.message{max-width:82%;padding:12px 15px;border-radius:13px;font-size:14px;white-space:pre-wrap}
+.bot{background:#edf3ed;color:#34483a;align-self:flex-start;border-bottom-left-radius:3px}
+.user{background:#174c38;color:white;align-self:flex-end;border-bottom-right-radius:3px}
+.suggestions{padding:0 20px 17px;display:flex;gap:8px;flex-wrap:wrap}
+.suggestion{border:1px solid #dce5dc;background:#fbfcfa;color:#526458;padding:8px 12px;border-radius:20px;font-family:inherit;font-size:12px;cursor:pointer}
+.suggestion:hover{background:#e8f1e9}
+.composer{border-top:1px solid #e6ebe5;padding:15px;display:flex;gap:10px}
+textarea{flex:1;min-height:48px;max-height:110px;resize:vertical;border:1px solid #dce5dc;border-radius:10px;padding:12px;font:inherit;font-size:14px}
+.send{background:#174c38;color:white;border:0;border-radius:9px;padding:0 20px;font-family:inherit;cursor:pointer}
+.clear{border:0;background:none;color:#718075;font-family:inherit;font-size:12px;cursor:pointer;padding:0 20px 15px;text-decoration:underline}
+.disclaimer{font-size:12px;color:#879187;margin-top:15px}
+footer{text-align:center;padding:30px;color:#879187;font-size:12px}
+@media(max-width:700px){nav{flex-direction:column;align-items:flex-start;gap:12px}h1{font-size:33px}.messages{height:350px}.composer{align-items:stretch}.send{padding:0 13px}}
 </style>
 </head>
-
 <body>
 <nav>
 <a href="index.html" class="logo">EPwellness</a>
@@ -55,172 +45,122 @@ footer{text-align:center;padding:25px;color:#879187;font-size:12px}
 <a href="index.html">Home</a>
 <a href="checkin.html">Check-In</a>
 <a href="goals.html">Goals</a>
-<a href="ai.html">Companion</a>
+<a href="ai.html" class="active">Companion</a>
 <a href="progress.html">Progress</a>
 </div>
 </nav>
 
 <main>
-<div class="intro">
-<div class="eyebrow">YOUR PERSONAL WELLNESS SPACE</div>
-<h1>A place to talk.</h1>
-<p>Whatever is on your mind, you can start here. No pressure to have everything figured out.</p>
-</div>
+<div class="eyebrow">A PLACE TO SORT THROUGH YOUR THOUGHTS</div>
+<h1>What's on your mind?</h1>
+<p class="intro">You can talk about your day, something that's bothering you, or even something you're excited about. You don't have to know exactly what to say.</p>
 
-<div class="chat-card">
+<section class="chat">
 <div class="chat-header">
-<div class="avatar">🌿</div>
-<div>
-<h2>EPwellness Companion</h2>
-<p>A space to reflect and sort through your thoughts</p>
+<strong>Your Companion</strong>
+<p>A space to think things through</p>
 </div>
-</div>
-
 <div class="messages" id="messages" aria-live="polite">
-<div class="message bot">
-Hey! I'm glad you stopped by. What's going on?
-
-You can tell me about your day, something that's been bothering you, or even something you're excited about. Where would you like to start?
+<div class="message bot">Hi. What's been going on today?</div>
 </div>
-</div>
-
 <div class="suggestions">
-<p>Not sure what to say? Try one of these:</p>
-<div class="prompt-list">
-<button class="prompt">I've had a stressful day</button>
-<button class="prompt">I have a lot on my mind</button>
-<button class="prompt">Help me get organized</button>
-<button class="prompt">I need some motivation</button>
-<button class="prompt">I want to talk about something good</button>
+<button class="suggestion" type="button" data-message="I've had a stressful day.">I've had a stressful day</button>
+<button class="suggestion" type="button" data-message="I have a lot to get done and don't know where to start.">I need to get organized</button>
+<button class="suggestion" type="button" data-message="I just want to talk about my day.">I want to talk</button>
 </div>
+<div class="composer">
+<textarea id="messageInput" maxlength="500" placeholder="Write what's on your mind..."></textarea>
+<button class="send" id="sendButton" type="button">Send</button>
 </div>
+<button class="clear" id="clearButton" type="button">Clear conversation</button>
+</section>
 
-<div class="input-area">
-<textarea id="userInput" placeholder="Type what's on your mind..." rows="1"></textarea>
-<button class="send" id="sendButton">Send</button>
-</div>
-
-<div class="clear-row">
-<button class="clear" id="clearButton">Clear conversation</button>
-</div>
-</div>
-
-<p class="note">
-This companion is a simple website demo, not a real AI or a substitute for support from someone you trust.
-</p>
+<p class="disclaimer">This is a simple website companion, not a real AI or a replacement for support from someone you trust. Don't share private information here.</p>
 </main>
 
-<footer>EPwellness · You don't have to figure everything out at once.</footer>
+<footer>EPwellness · Made by Camilla Du</footer>
 
 <script>
 const messages=document.getElementById("messages");
-const input=document.getElementById("userInput");
+const input=document.getElementById("messageInput");
 
 function addMessage(text,type){
- const div=document.createElement("div");
- div.className="message "+type;
- div.textContent=text;
- messages.appendChild(div);
- messages.scrollTop=messages.scrollHeight;
+const div=document.createElement("div");
+div.className="message "+type;
+div.textContent=text;
+messages.appendChild(div);
+messages.scrollTop=messages.scrollHeight;
 }
 
-function getResponse(message){
- const text=message.toLowerCase();
+function chooseResponse(text){
+const t=text.toLowerCase();
 
- if(/suicid|hurt myself|self harm|don't want to be here|kill myself/.test(text)){
-  return "I'm really sorry things feel this difficult right now. You deserve support with this, and you don't have to handle it alone. Please tell a trusted adult, such as a parent, guardian, teacher, or school counselor, what you're experiencing. If you might be in immediate danger, get help from an adult or emergency services right away.";
- }
-
- if(/stress|overwhelm|too much|pressure|anxious|anxiety/.test(text)){
-  return "It sounds like a lot might be happening at once. Instead of trying to solve everything right now, could you pick one thing that needs your attention first? The rest can wait for a moment. What's been causing the most stress?";
- }
-
- if(/school|homework|test|grades|assignment|studying/.test(text)){
-  return "School can take up so much mental space, especially when everything seems due at once. Maybe we can make it feel a little more manageable. What's the main thing you need to get done? We can break it into smaller steps.";
- }
-
- if(/friend|friendship|argument|left out|drama/.test(text)){
-  return "Friendship situations can be complicated, especially when you care about the people involved. You don't have to decide what to do immediately. What happened, and what part of it has been bothering you the most?";
- }
-
- if(/family|parent|mom|dad|sibling/.test(text)){
-  return "Family situations can be difficult because those relationships matter so much. I'm here to help you sort through your thoughts. What happened?";
- }
-
- if(/tired|exhausted|sleep|no energy/.test(text)){
-  return "It sounds like you could use a little breathing room. Have you had much time to rest lately? Maybe today is a good day to make things a little simpler where you can.";
- }
-
- if(/motivat|lazy|procrastinat|can't start|cant start/.test(text)){
-  return "Sometimes getting started is the hardest part. Try making the first step so small that it doesn't feel overwhelming. You don't need to finish everything right now. What is one thing you've been putting off?";
- }
-
- if(/sad|upset|cry|bad day|down/.test(text)){
-  return "I'm sorry things have been feeling rough. You don't have to force yourself to be positive or pretend everything is fine. Do you want to talk about what happened, or would it help to think about something that might make today a little easier?";
- }
-
- if(/happy|excited|good day|proud|amazing/.test(text)){
-  return "That's really nice to hear! It's worth taking a moment to appreciate the things that make you happy. What was your favorite part?";
- }
-
- if(/goal|productive|organize|plan|routine/.test(text)){
-  return "Let's make it realistic. You don't need a perfect routine or a huge list of goals. What's one thing you'd genuinely like to make progress on? We can figure out a small first step.";
- }
-
- if(/lonely|alone|nobody|no one/.test(text)){
-  return "Feeling disconnected can be really hard. You deserve to feel supported and included. Is there someone you feel comfortable reaching out to, even just to talk about something ordinary?";
- }
-
- if(/thank|thanks/.test(text)){
-  return "Of course. I'm glad you took a moment to put your thoughts into words. Is there anything else you'd like to talk through?";
- }
-
- const responses=[
-  "I want to understand that a little better. What part of this has been on your mind the most?",
-  "That sounds like something worth taking a moment to think about. How has it been affecting the rest of your day?",
-  "Thanks for sharing that. What do you think would make the situation feel a little easier?",
-  "I hear you. You don't have to figure out the whole situation at once. What's one part you'd like to start with?",
-  "That makes sense. Do you think this is something you've been feeling for a while, or is it more recent?"
- ];
-
- let total=0;
- for(let i=0;i<message.length;i++) total+=message.charCodeAt(i);
- return responses[total%responses.length];
+if(/stress|overwhelmed|too much|pressure|busy/.test(t)){
+return "That sounds like a lot to have going on at once. It might help to separate what's actually urgent from what can wait. What's the one thing taking up the most space in your mind right now?";
+}
+if(/school|homework|assignment|test|grades/.test(t)){
+return "School can take up so much time and energy. Instead of thinking about every assignment at once, maybe start with the one that needs your attention first. What's been the hardest part?";
+}
+if(/friend|relationship|argument|fight/.test(t)){
+return "Relationships can be confusing sometimes, especially when something doesn't go the way you expected. What happened, and what part of it has been bothering you most?";
+}
+if(/tired|sleep|exhausted|energy/.test(t)){
+return "It sounds like you could use a little time to recharge. Have you had a chance to take a proper break lately?";
+}
+if(/sad|upset|lonely|hard day|bad day/.test(t)){
+return "I'm sorry things have felt difficult. You don't have to explain everything perfectly. What's one thing that has been making today harder?";
+}
+if(/happy|excited|good day|great/.test(t)){
+return "I'm glad there have been some good parts of your day. What happened that made you feel that way?";
+}
+if(/organize|plan|start|procrastinat/.test(t)){
+return "Maybe we can make things feel a little less overwhelming. Write down what needs to get done, then choose one small place to start. What are you trying to get done?";
+}
+if(/goal|motivat/.test(t)){
+return "It can be easier to work toward something when you make it specific. What's one small step you could actually fit into your day?";
+}
+if(/don't know|not sure|idk/.test(t)){
+return "That's okay. You don't have to know exactly how you feel right away. Is it more that something happened, or that you've just had a lot on your mind?";
+}
+const replies=[
+"That makes sense. Can you tell me a little more about that?",
+"What's the part of this that has been bothering you the most?",
+"How long have you been thinking about this?",
+"Do you have an idea of what would make this situation a little easier?",
+"That sounds important to you. What do you think you need right now?"
+];
+let total=0;
+for(let i=0;i<text.length;i++)total+=text.charCodeAt(i);
+return replies[total%replies.length];
 }
 
-function sendMessage(value){
- const message=value.trim();
- if(!message)return;
-
- addMessage(message,"user");
- input.value="";
-
- const response=getResponse(message);
- setTimeout(()=>{
-  addMessage(response,"bot");
- },350);
+function sendMessage(text){
+text=text.trim();
+if(!text)return;
+addMessage(text,"user");
+input.value="";
+setTimeout(()=>{
+addMessage(chooseResponse(text),"bot");
+},350);
 }
 
 document.getElementById("sendButton").addEventListener("click",()=>{
- sendMessage(input.value);
+sendMessage(input.value);
 });
-
 input.addEventListener("keydown",e=>{
- if(e.key==="Enter"&&!e.shiftKey){
-  e.preventDefault();
-  sendMessage(input.value);
- }
+if(e.key==="Enter"&&!e.shiftKey){
+e.preventDefault();
+sendMessage(input.value);
+}
 });
-
-document.querySelectorAll(".prompt").forEach(button=>{
- button.addEventListener("click",()=>{
-  sendMessage(button.textContent);
- });
+document.querySelectorAll(".suggestion").forEach(button=>{
+button.addEventListener("click",()=>{
+sendMessage(button.dataset.message);
 });
-
+});
 document.getElementById("clearButton").addEventListener("click",()=>{
- messages.innerHTML="";
- addMessage("Conversation cleared! What's on your mind today?","bot");
+messages.innerHTML="";
+addMessage("Hi. What's been going on today?","bot");
 });
 </script>
 </body>
