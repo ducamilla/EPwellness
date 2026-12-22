@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Progress | EPwellness</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f7f8f4;color:#24372d;line-height:1.6}
+nav{background:white;padding:18px 8%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e7ebe5;position:sticky;top:0}
+.logo{font-size:23px;font-weight:bold;color:#174c38;text-decoration:none}
+.nav-links{display:flex;gap:20px;flex-wrap:wrap}
+.nav-links a{color:#526458;text-decoration:none;font-size:14px}
+.nav-links a:hover{color:#174c38}
+main{max-width:1000px;margin:50px auto;padding:0 22px}
+.eyebrow{color:#63836d;font-size:12px;font-weight:bold;letter-spacing:1.5px}
+h1{font-size:39px;color:#174c38;margin:8px 0}
+.intro{color:#647368;margin-bottom:30px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin-bottom:35px}
+.stat,.panel{background:white;border:1px solid #e6ebe5;border-radius:16px;padding:22px}
+.stat span{font-size:13px;color:#718075}
+.stat strong{display:block;color:#174c38;font-size:30px;margin-top:7px}
+h2{color:#244b35;font-size:20px;margin-bottom:15px}
+.panel{margin-bottom:20px}
+.history-item{border-top:1px solid #edf0ec;padding:15px 0}
+.history-item strong{color:#244b35}
+.history-item p{font-size:13px;color:#718075;margin-top:4px}
+.empty{color:#718075;font-size:14px}
+.action{display:inline-block;margin-top:12px;background:#174c38;color:white;text-decoration:none;padding:11px 17px;border-radius:9px;font-size:13px}
+footer{text-align:center;padding:30px;color:#879187;font-size:12px}
+@media(max-width:700px){nav{flex-direction:column;align-items:flex-start;gap:12px}.stats{grid-template-columns:1fr}h1{font-size:32px}}
+</style>
+</head>
+<body>
+<nav>
+<a href="index.html" class="logo">EPwellness</a>
+<div class="nav-links">
+<a href="index.html">Home</a>
+<a href="checkin.html">Check-In</a>
+<a href="goals.html">Goals</a>
+<a href="ai.html">Companion</a>
+<a href="progress.html">Progress</a>
+</div>
+</nav>
+
+<main>
+<div class="eyebrow">LOOK HOW FAR YOU'VE COME</div>
+<h1>My Progress</h1>
+<p class="intro">A place to look back at your check-ins and the goals you've been working on.</p>
+
+<div class="stats">
+<div class="stat"><span>Total check-ins</span><strong id="total">0</strong></div>
+<div class="stat"><span>Goals completed</span><strong id="completed">0</strong></div>
+<div class="stat"><span>Latest energy</span><strong id="energy">—</strong></div>
+</div>
+
+<section class="panel">
+<h2>My completed goals</h2>
+<div id="goalHistory" class="empty">No completed goals yet.</div>
+</section>
+
+<section class="panel">
+<h2>Previous check-ins</h2>
+<div id="checkinHistory" class="empty">Your check-ins will appear here after you submit one.</div>
+</section>
+
+<a href="checkin.html" class="action">Go to Check-In →</a>
+</main>
+
+<footer>EPwellness · Made by Camilla Du</footer>
+
+<script>
+let checkins=[],goals={};
+try{checkins=JSON.parse(localStorage.getItem("epWellnessCheckins"))||[]}catch(e){}
+try{goals=JSON.parse(localStorage.getItem("epWellnessGoals"))||{}}catch(e){}
+
+document.getElementById("total").textContent=checkins.length;
+const completed=Object.entries(goals).filter(([id,g])=>g&&g.completed);
+document.getElementById("completed").textContent=completed.length;
+
+const latest=checkins[checkins.length-1];
+document.getElementById("energy").textContent=latest?latest.energy+"/10":"—";
+
+const goalNames={sleep:"Better Sleep",stress:"Manage Stress",school:"Stay Organized",downtime:"More Time for Myself",active:"Stay Active",selfcare:"Take Care of Myself"};
+const goalBox=document.getElementById("goalHistory");
+if(completed.length){
+goalBox.className="";
+goalBox.innerHTML="";
+completed.forEach(([id,g])=>{
+const p=document.createElement("p");
+p.className="history-item";
+const strong=document.createElement("strong");
+strong.textContent="✓ "+(goalNames[id]||id);
+const detail=document.createElement("p");
+detail.textContent=g.action||"Completed";
+p.append(strong,detail);
+goalBox.appendChild(p);
+});
+}
+
+const historyBox=document.getElementById("checkinHistory");
+if(checkins.length){
+historyBox.className="";
+historyBox.innerHTML="";
+checkins.slice().reverse().forEach(c=>{
+const item=document.createElement("div");
+item.className="history-item";
+const date=document.createElement("strong");
+const parsed=new Date(c.date);
+date.textContent=isNaN(parsed)?"Check-in":parsed.toLocaleDateString(undefined,{month:"long",day:"numeric",year:"numeric"});
+const detail=document.createElement("p");
+detail.textContent="Mood: "+(c.mood||"—")+" · Day: "+(c.day||"—")+" · Energy: "+(c.energy??"—")+"/10";
+item.append(date,detail);
+if(c.good){
+const good=document.createElement("p");
+good.textContent="Good moment: "+c.good;
+item.appendChild(good);
+}
+historyBox.appendChild(item);
+});
+}
+</script>
+</body>
+</html>
