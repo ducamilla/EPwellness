@@ -7,43 +7,43 @@
 <title>Goals | EPwellness</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f7f8f4;color:#24372d;line-height:1.6}
+body{font-family:"Trebuchet MS",Arial,sans-serif;background:#f7f8f4;color:#293a30;line-height:1.7}
+h1,h2,h3,.logo{font-family:Georgia,"Times New Roman",serif;font-weight:normal}
 nav{background:white;padding:18px 8%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e7ebe5;position:sticky;top:0;z-index:5}
-.logo{font-size:23px;font-weight:bold;color:#174c38;text-decoration:none}
-.nav-links{display:flex;gap:20px;flex-wrap:wrap}
+.logo{font-size:25px;color:#174c38;text-decoration:none}
+.nav-links{display:flex;gap:22px;flex-wrap:wrap}
 .nav-links a{color:#526458;text-decoration:none;font-size:14px}
-.nav-links a:hover,.nav-links a.active{color:#174c38;font-weight:bold}
+.nav-links a:hover,.nav-links a.active{color:#174c38}
 main{max-width:1050px;margin:50px auto;padding:0 22px}
-.eyebrow{color:#63836d;font-size:12px;font-weight:bold;letter-spacing:1.5px}
-h1{font-size:39px;color:#174c38;margin:8px 0}
+.eyebrow{font-size:12px;letter-spacing:1.7px;color:#63836d;font-weight:bold}
+h1{font-size:40px;color:#174c38;margin:8px 0}
 .intro{color:#647368;margin-bottom:30px}
-.progress{background:#e8f1e9;padding:22px;border-radius:16px;margin-bottom:35px}
+.progress{background:#e8f1e9;padding:22px;border-radius:15px;margin-bottom:30px}
 .progress-top{display:flex;justify-content:space-between;margin-bottom:10px;font-size:14px}
 .track{height:9px;background:#d2e1d3;border-radius:20px;overflow:hidden}
 .fill{height:100%;width:0;background:#397653;transition:.3s}
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-.card{background:white;border:1px solid #e6ebe5;border-radius:17px;padding:23px}
-.card h2{font-size:19px;color:#244b35;margin-bottom:8px}
+.card{background:white;border:1px solid #e6ebe5;border-radius:16px;padding:23px}
+.card h2{font-size:21px;color:#244b35;margin-bottom:8px}
 .card p{font-size:13px;color:#718075;margin-bottom:17px}
 label{display:block;font-size:13px;font-weight:bold;margin-bottom:7px;color:#526458}
-select{width:100%;padding:12px;border:1px solid #dce5dc;border-radius:10px;background:#fbfcfa;color:#34483a;font-size:14px;margin-bottom:14px}
-button{cursor:pointer}
-.complete{width:100%;border:0;border-radius:10px;padding:12px;background:#174c38;color:white;font-weight:bold}
+select{width:100%;padding:12px;border:1px solid #dce5dc;border-radius:9px;background:#fbfcfa;color:#34483a;font-family:inherit;font-size:14px;margin-bottom:14px}
+button{cursor:pointer;font-family:inherit}
+.complete{width:100%;border:0;border-radius:9px;padding:12px;background:#174c38;color:white;font-weight:bold}
 .complete:disabled{background:#e1eee2;color:#397653;cursor:default}
-.status{color:#397653;font-size:12px;margin-top:10px;font-weight:bold}
-.note{background:white;border:1px solid #e6ebe5;padding:25px;border-radius:16px;text-align:center;margin-top:30px}
-.note h2{color:#174c38;font-size:19px;margin-bottom:6px}
+.status{color:#397653;font-size:12px;margin-top:10px}
+.note{background:white;border:1px solid #e6ebe5;padding:25px;border-radius:15px;text-align:center;margin-top:30px}
+.note h2{color:#174c38;font-size:23px;margin-bottom:6px}
 .note p{font-size:13px;color:#718075}
-.companion{background:#e8f1e9;border-radius:17px;padding:30px;margin-top:22px}
-.companion h2{font-size:22px;color:#174c38;margin-bottom:8px}
-.companion p{font-size:14px;color:#526458;max-width:600px;margin-bottom:18px}
-.companion a{display:inline-block;background:#174c38;color:white;text-decoration:none;padding:12px 18px;border-radius:9px;font-size:14px;font-weight:bold}
+.companion{background:#e8f1e9;border-radius:16px;padding:30px;margin-top:22px}
+.companion h2{font-size:25px;color:#174c38;margin-bottom:8px}
+.companion p{font-size:14px;color:#526458;max-width:650px;margin-bottom:18px}
+.companion a{display:inline-block;background:#174c38;color:white;text-decoration:none;padding:12px 18px;border-radius:9px;font-size:14px}
 footer{text-align:center;padding:30px;color:#879187;font-size:12px}
-@media(max-width:700px){nav{flex-direction:column;align-items:flex-start;gap:12px}.grid{grid-template-columns:1fr}h1{font-size:32px}}
+@media(max-width:700px){nav{flex-direction:column;align-items:flex-start;gap:12px}.grid{grid-template-columns:1fr}h1{font-size:33px}}
 </style>
 </head>
 <body>
-
 <nav>
 <a href="index.html" class="logo">EPwellness</a>
 <div class="nav-links">
@@ -58,31 +58,28 @@ footer{text-align:center;padding:30px;color:#879187;font-size:12px}
 <main>
 <div class="eyebrow">YOUR GOALS</div>
 <h1>What do you want to work on?</h1>
-<p class="intro">You don't need to change everything at once. Start with a few small things that you actually want to work on.</p>
+<p class="intro">Choose a few things you'd like to focus on. They don't have to be big changes. Start with something that feels realistic for you.</p>
 
 <div class="progress">
 <div class="progress-top">
 <strong>My progress</strong>
 <span id="progressText">0 of 6 completed</span>
 </div>
-<div class="track">
-<div class="fill" id="fill"></div>
-</div>
+<div class="track"><div class="fill" id="fill"></div></div>
 </div>
 
 <div class="grid" id="grid"></div>
 
 <div class="note">
-<h2>Remember, this is your own progress.</h2>
-<p>Some days you'll get more done than others. That's okay. You can always come back to these goals when you're ready.</p>
+<h2>It's okay to take your time.</h2>
+<p>You don't have to finish everything at once. These goals are here to help you, not give you more things to worry about.</p>
 </div>
 
 <section class="companion">
 <h2>Want to talk something through?</h2>
-<p>If you're not sure where to start, or just want to get something off your mind, you can visit the Companion. It's a place to write about what's going on and think through what might help.</p>
+<p>If you're not sure where to start, or there's something you've been thinking about, you can use the Companion to write it down and work through your thoughts.</p>
 <a href="ai.html">Go to the Companion →</a>
 </section>
-
 </main>
 
 <footer>EPwellness · Made by Camilla Du</footer>
@@ -101,77 +98,60 @@ const key="epWellnessGoals";
 let saved={};
 try{saved=JSON.parse(localStorage.getItem(key))||{}}catch(e){}
 
-function save(){
-localStorage.setItem(key,JSON.stringify(saved));
-}
+function save(){localStorage.setItem(key,JSON.stringify(saved))}
 
 function render(){
 const grid=document.getElementById("grid");
 grid.innerHTML="";
-
 goals.forEach(g=>{
 const item=saved[g.id]||{};
 const card=document.createElement("section");
 card.className="card";
-
 const title=document.createElement("h2");
 title.textContent=g.title;
-
 const desc=document.createElement("p");
 desc.textContent=g.desc;
-
 const label=document.createElement("label");
 label.textContent="One thing I can work on:";
 label.htmlFor="action-"+g.id;
-
 const select=document.createElement("select");
 select.id="action-"+g.id;
-
 const empty=document.createElement("option");
 empty.value="";
 empty.textContent="Choose an action";
 select.appendChild(empty);
-
 g.actions.forEach(a=>{
 const option=document.createElement("option");
 option.value=a;
 option.textContent=a;
 select.appendChild(option);
 });
-
 select.value=item.action||"";
-
 const btn=document.createElement("button");
 btn.className="complete";
 btn.textContent=item.completed?"Completed":"Mark as complete";
 btn.disabled=!item.action||item.completed;
-
 const status=document.createElement("div");
 status.className="status";
-status.textContent=item.completed?"You've checked this one off.": "";
-
+status.textContent=item.completed?"You've checked this one off.":"";
 select.addEventListener("change",()=>{
 saved[g.id]={action:select.value,completed:false};
 save();
 render();
 });
-
 btn.addEventListener("click",()=>{
 if(!saved[g.id]?.action)return;
 saved[g.id].completed=true;
 save();
 render();
 });
-
 card.append(title,desc,label,select,btn,status);
 grid.appendChild(card);
 });
-
 const count=goals.filter(g=>saved[g.id]?.completed).length;
 document.getElementById("progressText").textContent=count+" of 6 completed";
 document.getElementById("fill").style.width=(count/6*100)+"%";
 }
-
 render();
 </script>
 </body>
