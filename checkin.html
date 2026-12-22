@@ -4,587 +4,368 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Check-In | EPwellness</title>
-
+<title>Daily Check-In | EPwellness</title>
 <style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f7f8f4;
-  color: #263c30;
-}
-
-nav {
-  background: white;
-  padding: 19px 8%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid #e5ebe4;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.logo {
-  font-size: 23px;
-  font-weight: bold;
-  color: #24563e;
-}
-
-nav a {
-  text-decoration: none;
-  color: #405748;
-  margin-left: 18px;
-  font-size: 14px;
-}
-
-nav a:hover { color: #719477; }
-
-main {
-  max-width: 850px;
-  margin: 45px auto;
-  padding: 0 20px;
-}
-
-h1 {
-  font-size: 38px;
-  margin-bottom: 10px;
-}
-
-.intro {
-  color: #66756a;
-  line-height: 1.7;
-  margin-bottom: 30px;
-}
-
-.card {
-  background: white;
-  border-radius: 17px;
-  padding: 25px;
-  margin-bottom: 20px;
-  box-shadow: 0 3px 15px rgba(30,60,40,.04);
-}
-
-h2 {
-  font-size: 19px;
-  margin-top: 0;
-}
-
-label {
-  display: block;
-  font-weight: bold;
-  margin-bottom: 12px;
-}
-
-select, textarea {
-  width: 100%;
-  padding: 13px;
-  border: 1px solid #dce5dc;
-  border-radius: 10px;
-  font: inherit;
-  background: #fbfcfa;
-  color: #263c30;
-}
-
-textarea {
-  min-height: 100px;
-  resize: vertical;
-}
-
-input[type="range"] {
-  width: 100%;
-  accent-color: #477653;
-}
-
-.energy-number {
-  font-size: 25px;
-  font-weight: bold;
-  color: #477653;
-}
-
-.choices {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 9px;
-}
-
-.choice {
-  border: 1px solid #dce5dc;
-  background: #fbfcfa;
-  color: #405748;
-  padding: 10px 14px;
-  border-radius: 20px;
-  cursor: pointer;
-  font-size: 14px;
-}
-
-.choice.selected {
-  background: #e6efe7;
-  border-color: #477653;
-  color: #24563e;
-}
-
-button.primary {
-  background: #24563e;
-  color: white;
-  border: none;
-  border-radius: 10px;
-  padding: 14px 22px;
-  font-size: 15px;
-  cursor: pointer;
-}
-
-button.primary:hover { background: #356d4d; }
-
-.feedback {
-  display: none;
-  background: #eaf0e9;
-  border-radius: 16px;
-  padding: 25px;
-  margin-top: 25px;
-  line-height: 1.7;
-}
-
-.feedback h2 { color: #24563e; }
-
-.feedback h3 {
-  font-size: 16px;
-  margin-bottom: 5px;
-}
-
-.feedback p { margin-top: 5px; }
-
-.suggestion {
-  background: white;
-  padding: 13px;
-  border-radius: 10px;
-  margin: 10px 0;
-}
-
-.small {
-  font-size: 12px;
-  color: #718075;
-}
-
-@media(max-width:600px) {
-  h1 { font-size: 30px; }
-  nav { padding: 16px 5%; }
-  nav a { margin-left: 8px; }
-}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f7f8f4;color:#263c30}
+nav{background:white;padding:19px 8%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:23px;font-weight:bold;color:#24563e}
+nav a{margin-left:15px;text-decoration:none;color:#405748;font-size:14px}
+main{max-width:850px;margin:45px auto;padding:0 20px}
+h1{font-size:38px;margin-bottom:10px}
+.intro{color:#66756a;line-height:1.7;margin-bottom:30px}
+.card{background:white;border-radius:17px;padding:25px;margin-bottom:20px;box-shadow:0 3px 15px #263c3008}
+h2{font-size:19px;margin-top:0}
+textarea{width:100%;padding:13px;border:1px solid #dce5dc;border-radius:10px;font:inherit;min-height:95px;resize:vertical;background:#fbfcfa}
+.choices{display:flex;flex-wrap:wrap;gap:9px}
+.choice{border:1px solid #dce5dc;background:#fbfcfa;color:#405748;padding:10px 14px;border-radius:20px;cursor:pointer}
+.choice.selected{background:#e6efe7;border-color:#477653;color:#24563e}
+input[type=range]{width:100%;accent-color:#477653}
+.primary{background:#24563e;color:white;border:0;border-radius:10px;padding:14px 22px;font-size:15px;cursor:pointer}
+.primary:hover{background:#356d4d}
+.feedback{display:none;background:#eaf0e9;border-radius:16px;padding:25px;margin-top:25px;line-height:1.7}
+.feedback h2,.feedback h3{color:#24563e}
+.suggestion{background:white;padding:14px;border-radius:10px;margin:10px 0}
+.small{font-size:12px;color:#718075}
+.energy{font-size:25px;font-weight:bold;color:#477653}
+footer{text-align:center;color:#718075;padding:30px;font-size:13px}
+@media(max-width:600px){h1{font-size:30px}nav{padding:16px 5%}nav a{margin-left:7px}}
 </style>
 </head>
-
 <body>
 
 <nav>
-  <div class="logo">EPwellness</div>
-  <div>
-    <a href="index.html">Home</a>
-    <a href="checkin.html">Check-In</a>
-    <a href="goals.html">Goals</a>
-    <a href="ai.html">Companion</a>
-    <a href="progress.html">Progress</a>
-  </div>
+<div class="logo">EPwellness</div>
+<div>
+<a href="index.html">Home</a>
+<a href="checkin.html">Check-In</a>
+<a href="goals.html">Goals</a>
+<a href="ai.html">Companion</a>
+<a href="progress.html">Progress</a>
+</div>
 </nav>
 
 <main>
-  <h1>How are you doing, really?</h1>
-  <p class="intro">
-    There's no right or wrong way to answer these questions.
-    Be honest about how things have been going, and we'll use
-    your answers to come up with some ideas that might actually help.
-  </p>
+<h1>How are you doing, really?</h1>
+<p class="intro">
+Before moving on with your day, take a little time to think about how things have been going.
+You don't have to give perfect answers or share anything you're uncomfortable with.
+</p>
 
-  <div class="card">
-    <h2>1. How are you feeling today?</h2>
-    <div class="choices" id="moodChoices">
-      <button class="choice" data-value="Really good">Really good</button>
-      <button class="choice" data-value="Pretty good">Pretty good</button>
-      <button class="choice" data-value="Okay">Okay</button>
-      <button class="choice" data-value="Not great">Not great</button>
-      <button class="choice" data-value="Having a hard day">Having a hard day</button>
-    </div>
-  </div>
+<div class="card">
+<h2>1. How are you feeling today?</h2>
+<div class="choices" id="mood">
+<button class="choice">Really good</button>
+<button class="choice">Pretty good</button>
+<button class="choice">Okay</button>
+<button class="choice">Not great</button>
+<button class="choice">Having a hard day</button>
+</div>
+</div>
 
-  <div class="card">
-    <h2>2. How has your day been?</h2>
-    <div class="choices" id="dayChoices">
-      <button class="choice" data-value="Better than expected">Better than expected</button>
-      <button class="choice" data-value="Pretty normal">Pretty normal</button>
-      <button class="choice" data-value="Busy">Busy</button>
-      <button class="choice" data-value="Stressful">Stressful</button>
-      <button class="choice" data-value="Not the best">Not the best</button>
-    </div>
-  </div>
+<div class="card">
+<h2>2. How has your day been so far?</h2>
+<div class="choices" id="day">
+<button class="choice">Better than expected</button>
+<button class="choice">Pretty normal</button>
+<button class="choice">Busy</button>
+<button class="choice">Stressful</button>
+<button class="choice">Not the best</button>
+</div>
+</div>
 
-  <div class="card">
-    <h2>3. How much energy do you have?</h2>
-    <p>1 means very little energy, and 10 means lots of energy.</p>
-    <div class="energy-number"><span id="energyValue">5</span>/10</div>
-    <input type="range" id="energy" min="1" max="10" value="5">
-  </div>
+<div class="card">
+<h2>3. How much energy do you have?</h2>
+<p>1 means very little energy, and 10 means lots of energy.</p>
+<div class="energy"><span id="energyValue">5</span>/10</div>
+<input type="range" id="energy" min="1" max="10" value="5">
+</div>
 
-  <div class="card">
-    <h2>4. What's been affecting your mood?</h2>
-    <p class="small">Choose as many as you want.</p>
-    <div class="choices" id="factors">
-      <button class="choice" data-value="School">School</button>
-      <button class="choice" data-value="Family">Family</button>
-      <button class="choice" data-value="Friends">Friends</button>
-      <button class="choice" data-value="Activities">Sports or activities</button>
-      <button class="choice" data-value="Sleep">Sleep</button>
-      <button class="choice" data-value="Stress">Stress</button>
-      <button class="choice" data-value="Not enough free time">Not enough free time</button>
-      <button class="choice" data-value="Nothing specific">Nothing specific</button>
-    </div>
-  </div>
+<div class="card">
+<h2>4. What's been affecting your mood?</h2>
+<p class="small">Choose as many as you want.</p>
+<div class="choices" id="factors">
+<button class="choice">School</button>
+<button class="choice">Family</button>
+<button class="choice">Friends</button>
+<button class="choice">Sports or activities</button>
+<button class="choice">Sleep</button>
+<button class="choice">Stress</button>
+<button class="choice">Not enough free time</button>
+<button class="choice">Something else</button>
+<button class="choice">Nothing specific</button>
+</div>
+</div>
 
-  <div class="card">
-    <h2>5. Is there anything on your mind?</h2>
-    <textarea id="thoughts" placeholder="Write whatever you've been thinking about..."></textarea>
-  </div>
+<div class="card">
+<h2>5. What's been on your mind lately?</h2>
+<p class="small">You can write about anything, even if you're not sure how to explain it.</p>
+<textarea id="thoughts" placeholder="I've been thinking about..."></textarea>
+</div>
 
-  <div class="card">
-    <h2>6. What's been the hardest part of your day?</h2>
-    <textarea id="hardPart" placeholder="It could be something big or something small..."></textarea>
-  </div>
+<div class="card">
+<h2>6. What's been the hardest part of your day?</h2>
+<textarea id="hardPart" placeholder="Something that has been frustrating, stressful, or difficult..."></textarea>
+</div>
 
-  <div class="card">
-    <h2>7. Was there anything good about today?</h2>
-    <textarea id="goodPart" placeholder="Even a small thing counts..."></textarea>
-  </div>
+<div class="card">
+<h2>7. Was there anything good about today?</h2>
+<textarea id="goodPart" placeholder="Something that made you happy, made you laugh, or just went well..."></textarea>
+</div>
 
-  <div class="card">
-    <h2>8. What do you think would help right now?</h2>
-    <div class="choices" id="needs">
-      <button class="choice" data-value="A break">A break</button>
-      <button class="choice" data-value="Time to myself">Time to myself</button>
-      <button class="choice" data-value="Getting organized">Getting organized</button>
-      <button class="choice" data-value="Someone to talk to">Someone to talk to</button>
-      <button class="choice" data-value="More rest">More rest</button>
-      <button class="choice" data-value="Time outside">Time outside</button>
-      <button class="choice" data-value="Something fun">Something fun</button>
-      <button class="choice" data-value="Taking things slowly">Taking things slowly</button>
-    </div>
-  </div>
+<div class="card">
+<h2>8. What do you think you need most right now?</h2>
+<div class="choices" id="needs">
+<button class="choice">A break</button>
+<button class="choice">Time to myself</button>
+<button class="choice">Help getting organized</button>
+<button class="choice">Someone to talk to</button>
+<button class="choice">More rest</button>
+<button class="choice">Time outside</button>
+<button class="choice">Something fun</button>
+<button class="choice">Taking things slowly</button>
+</div>
+</div>
 
-  <button class="primary" id="finish">Finish my check-in</button>
+<button class="primary" id="finish">Finish my check-in</button>
 
-  <section class="feedback" id="feedback">
-    <h2>Your check-in results</h2>
-    <p id="personalResponse"></p>
+<section class="feedback" id="feedback">
+<h2>Here's what I noticed</h2>
+<p id="summary"></p>
 
-    <h3>Something to think about</h3>
-    <p id="reflection"></p>
+<h3>Something to think about</h3>
+<p id="reflection"></p>
 
-    <h3>A few ideas that might help</h3>
-    <div id="suggestions"></div>
+<h3>Things you could try</h3>
+<div id="suggestions"></div>
 
-    <h3>One question for you</h3>
-    <p id="followUp"></p>
+<h3>One more question</h3>
+<p id="question"></p>
 
-    <p class="small">
-      These suggestions are based on your answers, not a medical assessment.
-      You can always talk to someone you trust if you need more support.
-    </p>
+<p class="small">
+Your answers are saved in this browser so you can look back at your check-ins.
+This is a reflection tool, not professional mental health support.
+</p>
 
-    <button class="primary" onclick="startAgain()">Start another check-in</button>
-  </section>
+<button class="primary" onclick="startAgain()">Start another check-in</button>
+</section>
 </main>
 
+<footer>EPwellness · A space to check in with yourself</footer>
+
 <script>
-const selected = {
-  mood: "",
-  day: "",
-  factors: [],
-  needs: []
+const answers={mood:"",day:"",factors:[],needs:[]};
+
+function setup(id,key,multiple=false){
+document.querySelectorAll("#"+id+" .choice").forEach(button=>{
+button.addEventListener("click",()=>{
+const value=button.textContent;
+if(multiple){
+if(answers[key].includes(value)){
+answers[key]=answers[key].filter(x=>x!==value);
+button.classList.remove("selected");
+}else{
+answers[key].push(value);
+button.classList.add("selected");
+}
+}else{
+answers[key]=value;
+document.querySelectorAll("#"+id+" .choice").forEach(b=>b.classList.remove("selected"));
+button.classList.add("selected");
+}
+});
+});
+}
+
+setup("mood","mood");
+setup("day","day");
+setup("factors","factors",true);
+setup("needs","needs",true);
+
+const energy=document.getElementById("energy");
+energy.addEventListener("input",()=>{
+document.getElementById("energyValue").textContent=energy.value;
+});
+
+function pick(list){
+return list[Math.floor(Math.random()*list.length)];
+}
+
+function generateFeedback(data){
+let summary="";
+let reflection="";
+let suggestions=[];
+let question="";
+
+if(data.mood==="Really good"||data.mood==="Pretty good"){
+summary=pick([
+"It sounds like today has been going pretty well. It's worth recognizing when things are good instead of immediately moving on to the next thing.",
+"Your answers make it sound like you've had some positive moments today. Hopefully you've had a chance to enjoy them.",
+"It seems like you're feeling pretty good today. Think about what's been helping things feel this way lately."
+]);
+}else if(data.mood==="Okay"){
+summary=pick([
+"It sounds like today has been somewhere in the middle. Not every day has to be amazing, and sometimes an ordinary day is just that.",
+"You're describing a pretty average day. There might still be things on your mind, but you don't have to turn everything into a problem.",
+"It seems like things are okay, although there may be a few things you would like to be different."
+]);
+}else{
+summary=pick([
+"It sounds like today has been difficult. You don't have to figure everything out at once, and it's okay to slow things down.",
+"Your answers make it seem like you've had quite a bit on your mind. Give yourself some room to work through it.",
+"Today doesn't sound like the easiest day. Instead of expecting yourself to handle everything, think about what would actually help right now."
+]);
+}
+
+const text=(data.thoughts+" "+data.hardPart).toLowerCase();
+
+const school=data.factors.includes("School")||/school|homework|test|exam|assignment|grade|class/.test(text);
+const friends=data.factors.includes("Friends")||/friend|argument|drama|left out/.test(text);
+const family=data.factors.includes("Family");
+const activities=data.factors.includes("Sports or activities")||data.factors.includes("Not enough free time");
+
+if(school){
+suggestions.push("School: Write down what you need to get done and choose one task to start with. You don't have to finish everything at once.");
+suggestions.push("School: If you're stuck on something, ask a teacher or classmate for help rather than spending ages worrying about it.");
+question="What's the school-related thing that's been taking up the most space in your mind?";
+}
+
+if(friends){
+suggestions.push("Friends: If something has been bothering you, think about whether you want to talk it through or give yourself some space first.");
+if(!question)question="Is there something you wish you could say to someone?";
+}
+
+if(family){
+suggestions.push("Family: If something at home has been bothering you, consider talking it through with someone you trust.");
+}
+
+if(activities){
+suggestions.push("Your schedule: See if there's anything you can move around or simplify so you have some time for yourself.");
+}
+
+if(data.factors.includes("Stress")){
+suggestions.push("Stress: Write down what's worrying you and separate what you can do something about from what can wait.");
+}
+
+if(data.factors.includes("Sleep")||data.energy<=3){
+suggestions.push("Rest: Try to make some time for a quieter evening. You don't have to fill every minute with something.");
+if(!question)question="Have you had enough time to rest lately?";
+}
+
+const needsMap={
+"A break":"Try stepping away from whatever you're doing for a little while.",
+"Time to myself":"Make some time for yourself without worrying about other people's expectations.",
+"Help getting organized":"Make a short list of the three most important things you need to do.",
+"Someone to talk to":"Consider reaching out to someone you trust. You don't need to have everything figured out before talking.",
+"More rest":"Give yourself permission to have a slower evening.",
+"Time outside":"Try going outside for a few minutes or getting a change of scenery.",
+"Something fun":"Make time for something you actually enjoy, even if it's just for a little while.",
+"Taking things slowly":"Focus on one thing at a time instead of trying to do everything."
 };
 
-function setupChoices(id, key, multiple = false) {
-  document.querySelectorAll("#" + id + " .choice").forEach(button => {
-    button.addEventListener("click", () => {
-      const value = button.dataset.value;
+data.needs.forEach(n=>suggestions.push(needsMap[n]));
 
-      if (multiple) {
-        if (selected[key].includes(value)) {
-          selected[key] = selected[key].filter(item => item !== value);
-          button.classList.remove("selected");
-        } else {
-          selected[key].push(value);
-          button.classList.add("selected");
-        }
-      } else {
-        selected[key] = value;
-        document.querySelectorAll("#" + id + " .choice").forEach(b =>
-          b.classList.remove("selected")
-        );
-        button.classList.add("selected");
-      }
-    });
-  });
+if(data.energy>=8){
+suggestions.push("You seem to have quite a bit of energy today. You could use some of it on something you've been wanting to do, while still leaving time to relax.");
 }
 
-setupChoices("moodChoices", "mood");
-setupChoices("dayChoices", "day");
-setupChoices("factors", "factors", true);
-setupChoices("needs", "needs", true);
+if(data.energy<=3){
+reflection="Your energy seems low today. That doesn't mean you're doing anything wrong. It might be a good day to make your expectations a little more realistic.";
+}else if(data.goodPart){
+reflection="You mentioned something good about today. What made that moment different from the rest of your day?";
+}else if(data.thoughts){
+reflection="You've got something on your mind. Try thinking about which part of it you can actually do something about right now.";
+}else{
+reflection="Think about one small thing that could make tomorrow easier. It doesn't need to be a huge change.";
+}
 
-const energy = document.getElementById("energy");
+if(data.goodPart){
+summary+=" You also mentioned something positive about today, which is worth remembering even if other things were difficult.";
+}
 
-energy.addEventListener("input", () => {
-  document.getElementById("energyValue").textContent = energy.value;
+if(data.thoughts){
+summary+=" You shared that something has been on your mind. It might help to give yourself time to work through it.";
+}
+
+if(!suggestions.length){
+suggestions=[
+"Do one small thing that makes your day easier.",
+"Make time for something you genuinely enjoy.",
+"Think about what you would like to make time for tomorrow."
+];
+}
+
+suggestions=[...new Set(suggestions)];
+
+const chosen=[];
+while(chosen.length<Math.min(3,suggestions.length)){
+const next=pick(suggestions.filter(s=>!chosen.includes(s)));
+chosen.push(next);
+}
+
+if(!question){
+question=pick([
+"What's something you've been wanting to do but haven't made time for?",
+"What would make tomorrow feel a little better?",
+"Is there something you wish people understood about how you've been feeling?"
+]);
+}
+
+return{summary,reflection,chosen,question};
+}
+
+document.getElementById("finish").addEventListener("click",()=>{
+if(!answers.mood){
+alert("Choose how you're feeling first!");
+return;
+}
+
+const data={
+...answers,
+energy:Number(energy.value),
+thoughts:document.getElementById("thoughts").value.trim(),
+hardPart:document.getElementById("hardPart").value.trim(),
+goodPart:document.getElementById("goodPart").value.trim(),
+date:new Date().toLocaleDateString()
+};
+
+const result=generateFeedback(data);
+
+document.getElementById("summary").textContent=result.summary;
+document.getElementById("reflection").textContent=result.reflection;
+document.getElementById("question").textContent=result.question;
+
+const box=document.getElementById("suggestions");
+box.replaceChildren();
+
+result.chosen.forEach(item=>{
+const div=document.createElement("div");
+div.className="suggestion";
+div.textContent=item;
+box.appendChild(div);
 });
 
-function pick(list) {
-  return list[Math.floor(Math.random() * list.length)];
-}
+const history=JSON.parse(localStorage.getItem("epWellnessCheckins")||"[]");
+history.push({...data,feedback:result.summary});
+localStorage.setItem("epWellnessCheckins",JSON.stringify(history));
+localStorage.setItem("epWellnessCheckin",JSON.stringify(data));
 
-function makeFeedback(data) {
-  const suggestions = [];
-  let response = "";
-  let reflection = "";
-  let followUp = "";
-
-  const text = (
-    data.thoughts + " " + data.hardPart
-  ).toLowerCase();
-
-  const hasSchool = data.factors.includes("School") ||
-    /school|homework|test|exam|grade|class|assignment/.test(text);
-
-  const hasFriends = data.factors.includes("Friends") ||
-    /friend|argument|drama|left out/.test(text);
-
-  const hasFamily = data.factors.includes("Family") ||
-    /family|parent|sibling/.test(text);
-
-  const hasBusy = data.factors.includes("Activities") ||
-    data.factors.includes("Not enough free time");
-
-  if (data.mood === "Really good" || data.mood === "Pretty good") {
-    response = pick([
-      "It sounds like things have been going pretty well. That's worth recognizing, especially when life gets busy.",
-      "I'm glad there have been some good parts to your day. It might be worth thinking about what's been making things feel better lately.",
-      "Your answers sound like you're in a fairly good place today. Try not to overlook the little things that are going right."
-    ]);
-
-    reflection = "What do you think has made today better than some other days?";
-  } else if (data.mood === "Okay") {
-    response = pick([
-      "It sounds like today has been somewhere in the middle. You don't have to turn every normal day into an amazing one.",
-      "Not every day is going to be exciting or terrible. Sometimes an ordinary day is just an ordinary day.",
-      "It seems like you're doing okay, but there might still be things taking up space in your mind."
-    ]);
-
-    reflection = "Is there something small that could make tomorrow a little easier?";
-  } else {
-    response = pick([
-      "It sounds like today has been difficult. You don't need to figure everything out at once.",
-      "I'm sorry things haven't felt great. Your answers suggest that you might need some time to slow down and work out what matters most right now.",
-      "It seems like you've had a lot on your mind. It's okay if today wasn't your most productive or positive day."
-    ]);
-
-    reflection = "Try to separate what needs your attention right now from what can wait until later.";
-  }
-
-  if (hasSchool) {
-    suggestions.push(
-      "School: Write down everything you need to do, then choose just one assignment or task to start with.",
-      "School: If something isn't making sense, ask a teacher or classmate for help instead of spending hours stuck on it.",
-      "School: Try working for 20 minutes, then taking a short break before deciding what to do next."
-    );
-  }
-
-  if (hasFriends) {
-    suggestions.push(
-      "Friends: If something is bothering you, think about whether you want to talk it through or give yourself some space first.",
-      "Friends: You don't have to solve every disagreement immediately. It can help to think about what you actually want to say."
-    );
-  }
-
-  if (hasFamily) {
-    suggestions.push(
-      "Family: If a conversation feels difficult, try explaining how you feel using a specific example.",
-      "Family: Find a little time to do something you enjoy, especially if things at home have felt stressful."
-    );
-  }
-
-  if (hasBusy) {
-    suggestions.push(
-      "Your schedule: Look at your plans and see if there's anything that can wait or be simplified.",
-      "Free time: Try leaving a small part of your day unplanned instead of filling every available minute."
-    );
-  }
-
-  if (data.factors.includes("Sleep") || data.energy <= 3) {
-    suggestions.push(
-      "Energy: Give yourself a chance to rest. You could take a screen break, get comfortable, or do something quiet.",
-      "Energy: If you can, make tonight a little less busy and give yourself enough time to wind down."
-    );
-  }
-
-  if (data.factors.includes("Stress")) {
-    suggestions.push(
-      "Stress: Write down what's worrying you. Sometimes seeing everything on paper makes it easier to decide what to handle first.",
-      "Stress: Take a few slow breaths and focus on one thing you can actually control today."
-    );
-  }
-
-  if (data.needs.includes("A break")) {
-    suggestions.push("Take a proper break from whatever has been demanding your attention. You don't have to earn rest.");
-  }
-
-  if (data.needs.includes("Getting organized")) {
-    suggestions.push("Make a short list of your top three priorities. Leave the less important things for later.");
-  }
-
-  if (data.needs.includes("Someone to talk to")) {
-    suggestions.push("Consider reaching out to someone you trust. You don't need to have the perfect words to start a conversation.");
-  }
-
-  if (data.needs.includes("Time to myself")) {
-    suggestions.push("Give yourself some time alone to do something you genuinely enjoy.");
-  }
-
-  if (data.needs.includes("Time outside")) {
-    suggestions.push("If possible, step outside for a few minutes. A change of scenery can be a nice reset.");
-  }
-
-  if (data.needs.includes("Something fun")) {
-    suggestions.push("Make room for something fun, even if it's just listening to music, drawing, or watching something you like.");
-  }
-
-  if (data.needs.includes("Taking things slowly")) {
-    suggestions.push("Choose one thing to focus on instead of trying to do everything at once.");
-  }
-
-  if (data.energy >= 8 && data.mood !== "Having a hard day") {
-    suggestions.push("Since your energy is pretty high, you could use some of it on something you've been wanting to get done.");
-  }
-
-  if (data.energy <= 3) {
-    reflection = "Your energy seems pretty low today. That doesn't mean you're doing anything wrong. It might be a day to make your expectations more realistic.";
-  }
-
-  if (data.goodPart.trim()) {
-    response += " You also mentioned something good about today, which is worth remembering even if other things were difficult.";
-  }
-
-  if (data.thoughts.trim()) {
-    response += " You shared that something has been on your mind. It may help to give that feeling or problem a little attention rather than ignoring it.";
-  }
-
-  if (data.hardPart.trim()) {
-    response += " The hardest part you described sounds like something that's been taking up a lot of your attention.";
-  }
-
-  if (suggestions.length === 0) {
-    suggestions.push(
-      "Do one small thing that makes your day easier.",
-      "Make some time for something you enjoy.",
-      "Think about one thing you'd like to feel differently about tomorrow."
-    );
-  }
-
-  const uniqueSuggestions = [...new Set(suggestions)];
-
-  const chosen = [];
-  while (chosen.length < Math.min(3, uniqueSuggestions.length)) {
-    const item = pick(uniqueSuggestions.filter(s => !chosen.includes(s)));
-    chosen.push(item);
-  }
-
-  if (hasSchool) {
-    followUp = "What's the one school-related thing that is taking up the most space in your mind right now?";
-  } else if (hasFriends) {
-    followUp = "Is there something you wish you could say to someone but haven't yet?";
-  } else if (data.energy <= 3) {
-    followUp = "Have you had a chance to rest lately, or has your schedule been especially busy?";
-  } else if (data.goodPart.trim()) {
-    followUp = "What made that part of your day stand out?";
-  } else {
-    followUp = pick([
-      "What's one thing you wish you had more time for?",
-      "If you could change one thing about tomorrow, what would it be?",
-      "What's something you've been putting off that you'd like to make easier?"
-    ]);
-  }
-
-  if (hasFamily && !hasSchool && !hasFriends) {
-    followUp = "Is there something about what's happening at home that you'd like to talk through?";
-  }
-
-  return { response, reflection, chosen, followUp };
-}
-
-document.getElementById("finish").addEventListener("click", () => {
-  const data = {
-    mood: selected.mood || "Not answered",
-    day: selected.day || "Not answered",
-    energy: Number(energy.value),
-    factors: selected.factors,
-    needs: selected.needs,
-    thoughts: document.getElementById("thoughts").value.trim(),
-    hardPart: document.getElementById("hardPart").value.trim(),
-    goodPart: document.getElementById("goodPart").value.trim(),
-    date: new Date().toLocaleDateString()
-  };
-
-  if (data.mood === "Not answered") {
-    alert("Choose how you're feeling first so your feedback can be more personal.");
-    return;
-  }
-
-  const result = makeFeedback(data);
-
-  document.getElementById("personalResponse").textContent = result.response;
-  document.getElementById("reflection").textContent = result.reflection;
-  document.getElementById("followUp").textContent = result.followUp;
-
-  const suggestionBox = document.getElementById("suggestions");
-  suggestionBox.replaceChildren();
-
-  result.chosen.forEach(suggestion => {
-    const div = document.createElement("div");
-    div.className = "suggestion";
-    div.textContent = suggestion;
-    suggestionBox.appendChild(div);
-  });
-
-  const history = JSON.parse(localStorage.getItem("epWellnessCheckins") || "[]");
-  history.push({
-    ...data,
-    feedback: result.response
-  });
-
-  localStorage.setItem("epWellnessCheckins", JSON.stringify(history));
-  localStorage.setItem("epWellnessCheckin", JSON.stringify(data));
-
-  document.getElementById("feedback").style.display = "block";
-  document.getElementById("feedback").scrollIntoView({ behavior: "smooth" });
+document.getElementById("feedback").style.display="block";
+document.getElementById("feedback").scrollIntoView({behavior:"smooth"});
 });
 
-function startAgain() {
-  selected.mood = "";
-  selected.day = "";
-  selected.factors = [];
-  selected.needs = [];
-
-  document.querySelectorAll(".choice").forEach(button =>
-    button.classList.remove("selected")
-  );
-
-  document.querySelectorAll("textarea").forEach(field => field.value = "");
-
-  energy.value = 5;
-  document.getElementById("energyValue").textContent = "5";
-  document.getElementById("feedback").style.display = "none";
-
-  window.scrollTo({ top: 0, behavior: "smooth" });
+function startAgain(){
+answers.mood="";
+answers.day="";
+answers.factors=[];
+answers.needs=[];
+document.querySelectorAll(".choice").forEach(b=>b.classList.remove("selected"));
+document.querySelectorAll("textarea").forEach(t=>t.value="");
+energy.value=5;
+document.getElementById("energyValue").textContent="5";
+document.getElementById("feedback").style.display="none";
+window.scrollTo({top:0,behavior:"smooth"});
 }
 </script>
-
 </body>
 </html>
