@@ -1,172 +1,121 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Progress | EPwellness</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EPwellness | Progress</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:"Trebuchet MS",Arial,sans-serif;background:#f7f8f4;color:#293a30;line-height:1.7}
+*{box-sizing:border-box}
+body{margin:0;background:#f7f8f4;color:#26382e;font-family:"Trebuchet MS",Arial,sans-serif;line-height:1.7}
 h1,h2,h3,.logo{font-family:Georgia,"Times New Roman",serif;font-weight:normal}
-nav{background:white;padding:18px 8%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e7ebe5;position:sticky;top:0;z-index:5}
+nav{background:white;padding:18px 8%;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;border-bottom:1px solid #e5ebe4}
 .logo{font-size:25px;color:#174c38;text-decoration:none}
-.nav-links{display:flex;gap:22px;flex-wrap:wrap}
-.nav-links a{color:#526458;text-decoration:none;font-size:14px}
-.nav-links a:hover,.nav-links a.active{color:#174c38}
-main{max-width:1000px;margin:50px auto;padding:0 22px}
-.eyebrow{font-size:12px;letter-spacing:1.7px;color:#63836d;font-weight:bold}
-h1{font-size:40px;color:#174c38;margin:8px 0}
-.intro{color:#647368;margin-bottom:30px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin-bottom:30px}
-.stat,.panel{background:white;border:1px solid #e6ebe5;border-radius:15px;padding:22px}
-.stat span{font-size:13px;color:#718075}
-.stat strong{display:block;color:#174c38;font-family:Georgia,serif;font-size:32px;font-weight:normal;margin-top:7px}
-.panel{margin-bottom:20px}
-.panel h2{color:#244b35;font-size:23px;margin-bottom:13px}
-.history-item{border-top:1px solid #edf0ec;padding:15px 0}
-.history-item strong{color:#244b35;font-size:14px}
-.history-item p{font-size:13px;color:#718075;margin-top:4px}
-.empty{color:#718075;font-size:14px;padding:8px 0}
-.action{display:inline-block;margin-top:12px;background:#174c38;color:white;text-decoration:none;padding:12px 17px;border-radius:9px;font-size:13px}
-footer{text-align:center;padding:30px;color:#879187;font-size:12px}
-@media(max-width:700px){nav{flex-direction:column;align-items:flex-start;gap:12px}.stats{grid-template-columns:1fr}h1{font-size:33px}}
+.links{display:flex;gap:22px;flex-wrap:wrap}
+.links a{color:#385344;text-decoration:none;font-size:14px}
+main{max-width:900px;margin:auto;padding:45px 22px}
+h1{font-size:42px;color:#174c38;margin-bottom:8px}
+.intro{color:#657267;margin-bottom:30px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;margin-bottom:30px}
+.stat,.panel{background:white;border:1px solid #e5ebe4;border-radius:13px;padding:22px}
+.stat h3{font-size:14px;color:#657267;margin:0}
+.number{font-family:Georgia,serif;font-size:34px;color:#174c38}
+.panel{margin-bottom:18px}
+.panel h2{font-size:25px;color:#174c38;margin-top:0}
+.history-item{border-top:1px solid #e5ebe4;padding:15px 0}
+.history-item strong{color:#174c38}
+.small{font-size:13px;color:#78877b}
+footer{text-align:center;padding:25px;color:#78877b;font-size:13px;border-top:1px solid #e5ebe4}
+@media(max-width:600px){nav{padding:15px 5%}.links{gap:12px}main{padding:30px 16px}h1{font-size:35px}}
 </style>
 </head>
 <body>
 <nav>
-<a href="index.html" class="logo">EPwellness</a>
-<div class="nav-links">
-<a href="index.html">Home</a>
-<a href="checkin.html">Check-In</a>
-<a href="goals.html">Goals</a>
-<a href="ai.html">Companion</a>
-<a href="progress.html" class="active">Progress</a>
+<a class="logo" href="index.html">EPwellness</a>
+<div class="links">
+<a href="index.html">Home</a><a href="checkin.html">Check-In</a><a href="goals.html">Goals</a><a href="ai.html">Companion</a><a href="progress.html">Progress</a>
 </div>
 </nav>
 
 <main>
-<div class="eyebrow">LOOKING BACK</div>
-<h1>My Progress</h1>
-<p class="intro">Here's a look at your check-ins and the goals you've worked on so far.</p>
+<div class="eyebrow">Looking back</div>
+<h1>Your progress</h1>
+<p class="intro">This page gives you a place to look back at your check-ins and goals. Progress isn't always obvious day to day, so sometimes it helps to see things together.</p>
 
-<div class="stats">
-<div class="stat">
-<span>Total check-ins</span>
-<strong id="total">0</strong>
-</div>
-<div class="stat">
-<span>Goals completed</span>
-<strong id="completed">0</strong>
-</div>
-<div class="stat">
-<span>Latest energy level</span>
-<strong id="energy">—</strong>
-</div>
-</div>
-
-<section class="panel">
-<h2>Goals I've completed</h2>
-<div id="goalHistory" class="empty">You haven't completed any goals yet. They'll show up here when you do.</div>
+<section class="stats">
+<div class="stat"><h3>Total check-ins</h3><div class="number" id="total">0</div></div>
+<div class="stat"><h3>Goals completed</h3><div class="number" id="completed">0</div></div>
+<div class="stat"><h3>Latest energy level</h3><div class="number" id="energy">—</div></div>
 </section>
 
 <section class="panel">
-<h2>My previous check-ins</h2>
-<div id="checkinHistory" class="empty">Your check-ins will appear here after you submit one.</div>
+<h2>Goals I've worked on</h2>
+<div id="goalList"><p class="small">Your goals will show up here once you start using the Goals page.</p></div>
 </section>
 
-<a href="checkin.html" class="action">Go to Check-In</a>
+<section class="panel">
+<h2>Recent check-ins</h2>
+<div id="history"><p class="small">Your check-ins will appear here after you complete one.</p></div>
+</section>
 </main>
-
 <footer>EPwellness · Made by Camilla Du</footer>
 
 <script>
 let checkins=[];
 let goals={};
-
-try{
-checkins=JSON.parse(localStorage.getItem("epWellnessCheckins"))||[];
-}catch(e){checkins=[]}
-
-try{
-goals=JSON.parse(localStorage.getItem("epWellnessGoals"))||{};
-}catch(e){goals={}}
+try{checkins=JSON.parse(localStorage.getItem("epWellnessCheckins"))||[]}catch(err){}
+try{goals=JSON.parse(localStorage.getItem("epWellnessGoals"))||{}}catch(err){}
 
 document.getElementById("total").textContent=checkins.length;
+const completed=Object.values(goals).filter(g=>g&&g.completed).length;
+document.getElementById("completed").textContent=completed;
+
+if(checkins.length){
+const latest=checkins[checkins.length-1];
+document.getElementById("energy").textContent=latest.energy+"/10";
+}
 
 const goalNames={
-sleep:"Better Sleep",
-stress:"Manage Stress",
-school:"Stay Organized",
-downtime:"Make Time for Myself",
-active:"Stay Active",
-selfcare:"Take Care of Myself"
+sleep:"Get better sleep",
+stress:"Manage stress",
+school:"Stay organized",
+downtime:"Make time for myself",
+active:"Stay active",
+selfcare:"Take care of myself"
 };
-
-const completed=Object.entries(goals).filter(([id,g])=>g&&g.completed);
-document.getElementById("completed").textContent=completed.length;
-
-const latest=checkins.length?checkins[checkins.length-1]:null;
-document.getElementById("energy").textContent=latest?latest.energy+"/10":"—";
-
-const goalBox=document.getElementById("goalHistory");
-
-if(completed.length){
-goalBox.className="";
-goalBox.innerHTML="";
-completed.forEach(([id,g])=>{
+const goalList=document.getElementById("goalList");
+const selected=Object.entries(goals).filter(([id,g])=>g&&g.action);
+if(selected.length){
+goalList.innerHTML="";
+selected.forEach(([id,g])=>{
 const item=document.createElement("div");
 item.className="history-item";
 const title=document.createElement("strong");
 title.textContent=goalNames[id]||id;
 const detail=document.createElement("p");
-detail.textContent=g.action||"Completed";
-item.append(title,detail);
-goalBox.appendChild(item);
+detail.textContent=g.action;
+const status=document.createElement("p");
+status.className="small";
+status.textContent=g.completed?"Completed":"Still working on it";
+item.append(title,detail,status);
+goalList.appendChild(item);
 });
 }
 
-const historyBox=document.getElementById("checkinHistory");
-
+const history=document.getElementById("history");
 if(checkins.length){
-historyBox.className="";
-historyBox.innerHTML="";
-checkins.slice().reverse().forEach(c=>{
+history.innerHTML="";
+checkins.slice().reverse().slice(0,10).forEach(c=>{
 const item=document.createElement("div");
 item.className="history-item";
-
 const title=document.createElement("strong");
-const date=new Date(c.date);
-title.textContent=isNaN(date.getTime())?"Check-in":date.toLocaleDateString(undefined,{
-month:"long",
-day:"numeric",
-year:"numeric"
-});
-
+title.textContent=c.date||"Check-in";
 const details=document.createElement("p");
-details.textContent="Mood: "+(c.mood||"Not recorded")+" · Day: "+(c.day||"Not recorded")+" · Energy: "+(c.energy??"—")+"/10";
-
-item.append(title,details);
-
-if(c.reason){
-const reason=document.createElement("p");
-reason.textContent="What was affecting me: "+c.reason;
-item.appendChild(reason);
-}
-
-if(c.good){
-const good=document.createElement("p");
-good.textContent="Something good: "+c.good;
-item.appendChild(good);
-}
-
-if(c.extra){
-const extra=document.createElement("p");
-extra.textContent="My note: "+c.extra;
-item.appendChild(extra);
-}
-
-historyBox.appendChild(item);
+details.textContent="Feeling: "+(c.mood||"Not recorded")+" · Day: "+(c.day||"Not recorded")+" · Energy: "+(c.energy??"—")+"/10";
+const help=document.createElement("p");
+help.className="small";
+help.textContent=c.help?"What might help: "+c.help:"";
+item.append(title,details,help);
+history.appendChild(item);
 });
 }
 </script>
